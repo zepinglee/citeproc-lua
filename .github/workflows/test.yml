@@ -83,8 +83,10 @@ jobs:
         if: ${{ matrix.config != 'doc' && failure() }}
         uses: actions/upload-artifact@v7
         with:
-          name: testfiles-${{ matrix.config }}
-          path: build/**/*.diff
+          name: testfiles-${{ matrix.format }}-${{ matrix.config }}
+          path: |
+            build/**/*.diff
+            build/**/*.log
           retention-days: 3
 
 

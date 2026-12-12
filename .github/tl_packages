@@ -27,6 +27,7 @@ babel
 babel-english
 babel-french
 babel-german
+backref
 beamer
 bigfoot
 carlisle
