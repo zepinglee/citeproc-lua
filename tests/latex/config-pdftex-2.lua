@@ -1,11 +1,12 @@
 ---@diagnostic disable: lowercase-global
 
-testfiledir = "./tests/latex/pdftex-2"
-
 checkengines = {"pdftex"}
 stdengine = "pdftex"
 
 checkruns = 2
+
+tlgext = ".pdftex-2.tlg"
+test_types.log.reference = ".pdftex-2.tlg"
 
 function runtest_tasks(name, run)
   if run == 1 then

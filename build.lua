@@ -13,7 +13,7 @@ if not ok then
 end
 
 docfiledir = "./docs"
--- testfiledir = "./tests/latex"
+testfiledir = "./tests/latex/testfiles"
 testsuppdir = "./tests/latex/support"
 
 exefiles = {"citeproc-lua.lua", "**/citeproc-lua.lua"}
@@ -42,9 +42,11 @@ tagfiles = {
 textfiles = {"docs/README.md", "CHANGELOG.md", "DEPENDS.txt"}
 typesetfiles = {"*.tex"}
 
+checkengines = {"luatex"}
+stdengine = "luatex"
 checkconfigs = {
   "build",
-  "tests/latex/config-luatex-1",
+  -- "tests/latex/config-luatex-1",
   "tests/latex/config-luatex-2",
   "tests/latex/config-pdftex-1",
   "tests/latex/config-pdftex-2",
@@ -57,6 +59,8 @@ tdslocations = {
   "tex/latex/citation-style-language/styles/*.csl",
   "tex/latex/citation-style-language/locales/csl-locales-*.xml",
 }
+
+tlgext = ".luatex-1.tlg"
 
 local package_version = nil
 -- local announcement = nil
