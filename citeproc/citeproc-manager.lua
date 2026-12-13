@@ -248,6 +248,19 @@ function RefSection:add_bib_resource(data_file, option_str)
         util.error(string.format("%s decode error in file '%s'.", format:upper(), file))
       else
         -- TODO: validate csl_items
+        if type(csl_items) == "table" then
+          if #csl_items == 0 then
+            util.warning(string.format('Empty items in CSL-JSON file "%s"', file))
+            if csl_items.id then
+              util.warning(string.format('A list of items is expected in file "%s"', file))
+              csl_items = {csl_items}
+            end
+          end
+        else
+          util.error(string.format('Invalid CSL-JSON file "%s".', file))
+          csl_items = {}
+        end
+
         ---@cast csl_items ItemData[]
         for _, item in ipairs(csl_items) do
           if item_dict[item.id] then
