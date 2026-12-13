@@ -12,7 +12,7 @@ The sequence \l__csl_bibliography_seq contains the items (without outer braces):
 >  {\end {thebibliography}}.
 <recently read> }
 l. ...}
-(package-backref.brf)
+(package-hyperref-backref.brf)
 \tf@brf=\write...
 ============================================================
 ============================================================
