@@ -1,0 +1,45 @@
+% <https://github.com/zepinglee/citeproc-lua/issues/119>
+%
+% Test that a citation key may contain all the characters that BibTeX allows
+% and that LaTeX can handle.  The entry is defined in the database, cited, and
+% printed in the bibliography to check that the citation key is not mangled
+% and that no errors are raised in the LaTeX, BibTeX, and citeproc-lua
+% pipeline.
+
+\input{regression-test}
+\documentclass{article}
+\input{csl-test}
+
+% A BibTeX citation key may contain any character except comma, whitespace
+% (space, tab, and line break), and the closing brace `}` (for brace-delimited
+% entries).
+\begin{filecontents}{\jobname.bib}
+@misc{!"$&'()*+-./123:;<=>?@ABC[]^_`abc|~,
+  title = {Test Entry}
+}
+\end{filecontents}
+
+\usepackage[style=apa]{citation-style-language}
+\cslsetup{regression-test = true}
+\addbibresource{\jobname.bib}
+\usepackage{hyperref}
+
+
+\begin{document}
+\START
+
+% The following characters are allowed in a BibTeX citation key but cannot
+% be used in LaTeX, so they are omitted from the key above:
+% '#': the macro parameter character; it is doubled in the auxiliary files,
+%      which results in "Illegal parameter number" errors.
+% '%': it starts a comment, discarding the rest of the key.
+% '\': it starts a control sequence instead of a literal character.
+% '{', '}': grouping characters; '}' also terminates a BibTeX citation key.
+\TEST{All special characters in one key}{
+  \cite{!"$&'()*+-./123:;<=>?@ABC[]^_`abc|~}
+}
+
+\printbibliography
+
+\OMIT
+\end{document}

@@ -1,0 +1,14 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: All special characters in one key
+============================================================
+> \l__csl_citation_info_tl=citationID={!"$&'()*+-./123:;<=>?@ABC[]^_`abc|~@1},citationItems={{id={!"$&'()*+-./123:;<=>?@ABC[]^_`abc|~}}},properties={noteIndex={0}}.
+<recently read> }
+l. ...}
+LaTeX Warning: Citation `!"$&'()*+-./123:;<=>?@ABC[]^_`abc|~' on page 1 undefined on input line ....
+> \l__csl_citation_tl=[\textbf {!"$&'()*+-./123:;<=>?@ABC[]^_`abc|~}].
+<recently read> }
+l. ...}
+============================================================
+Package CSL Warning: The bibliography is empty.

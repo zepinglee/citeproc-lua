@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Fix spurious year suffixes in the bibliography caused by `ibid` citations being treated as ambiguous ([#99](https://github.com/zepinglee/citeproc-lua/issues/99)).
 - Fix missing year suffixes in in-text citations when citations are reconstructed after position changes ([#104](https://github.com/zepinglee/citeproc-lua/issues/104)).
+- Fix LaTeX errors caused by special characters such as underscores in undefined citation keys ([#119](https://github.com/zepinglee/citeproc-lua/issues/119)).
 - Fix the `-o`/`--output` option of `citeproc-lua` not consuming its file argument.
 
 ## [0.9.2] - 2026-03-24
