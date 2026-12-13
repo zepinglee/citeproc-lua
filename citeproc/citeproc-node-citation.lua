@@ -512,10 +512,19 @@ function Citation:build_ambiguous_ir(cite_item, output_format, engine)
     engine.cite_irs_by_output[disam_str] = {}
   end
 
-  for ir_index, ir_ in pairs(engine.cite_irs_by_output[disam_str]) do
-    if ir_.cite_item.id ~= cite_item.id then
-      ir.is_ambiguous = true
-      break
+  -- A cite at the "ibid" or "ibid-with-locator" position is rendered as the
+  -- "ibid" marker, which does not contain the bibliographic information of the
+  -- item. Such a string must not be used to determine ambiguity, otherwise
+  -- unrelated items whose cites are both replaced by "ibid" would be
+  -- incorrectly treated as ambiguous.
+  -- See <https://github.com/zepinglee/citeproc-lua/issues/99>.
+  local is_ibid = cite_item.position_level and cite_item.position_level >= Position.Ibid
+  if not is_ibid then
+    for ir_index, ir_ in pairs(engine.cite_irs_by_output[disam_str]) do
+      if ir_.cite_item.id ~= cite_item.id then
+        ir.is_ambiguous = true
+        break
+      end
     end
   end
   engine.cite_irs_by_output[disam_str][ir.ir_index] = ir

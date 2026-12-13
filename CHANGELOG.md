@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Fix spurious year suffixes in the bibliography caused by `ibid` citations being treated as ambiguous ([#99](https://github.com/zepinglee/citeproc-lua/issues/99)).
+
 ## [0.9.2] - 2026-03-24
 
 ## Fixed
