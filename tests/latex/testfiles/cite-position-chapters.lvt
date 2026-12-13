@@ -1,4 +1,4 @@
-% <https://github.com/zepinglee/citeproc-lua/discussions/77>
+% <https://github.com/zepinglee/citeproc-lua/issues/77>
 
 \input{regression-test}
 \documentclass{book}

@@ -1,3 +1,5 @@
+% <https://github.com/zepinglee/citeproc-lua/pull/29>
+
 \input{regression-test}
 \documentclass{article}
 \input{csl-test}

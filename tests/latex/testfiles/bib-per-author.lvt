@@ -1,3 +1,5 @@
+% <https://github.com/zepinglee/citeproc-lua/issues/94>
+
 % A per-author publication listing.
 % The block with the author names is only rendered once for items by the same authors.
 
