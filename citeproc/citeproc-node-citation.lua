@@ -1000,67 +1000,77 @@ function Citation:get_ambiguous_same_output_cite_irs(cite_ir, engine)
   return res
 end
 
+---Render the year suffix of the reference into the IR. This has to be
+---done for every newly built IR, because the citation may be reconstructed
+---after the year suffix numbers have been assigned.
+---@param ir CiteIr
+function Citation:render_year_suffix_into_ir(ir)
+  local reference = ir.reference
+  if not reference or not reference.year_suffix_number then
+    return
+  end
+
+  if not ir.year_suffix_irs then
+    ir.year_suffix_irs = ir:collect_year_suffix_irs()
+    if #ir.year_suffix_irs == 0 then
+      -- The style does not have a "year-suffix" variable.
+      -- Then the year-suffix is appended the first year rendered through cs:date or citation-label
+      local year_ir = ir:find_first_year_ir()
+      if year_ir then
+        local year_suffix_ir = YearSuffix:new({}, self)
+        table.insert(year_ir.children, year_suffix_ir)
+        table.insert(ir.year_suffix_irs, year_suffix_ir)
+      else
+        util.warning("No date variable for year-suffix")
+        return
+      end
+    end
+  end
+
+  -- Render all the year-suffix irs.
+  for _, year_suffix_ir in ipairs(ir.year_suffix_irs) do
+    year_suffix_ir.inlines = {PlainText:new(reference["year-suffix"])}
+    year_suffix_ir.year_suffix_number = reference.year_suffix_number
+    year_suffix_ir.group_var = GroupVar.Important
+  end
+end
+
 function Citation:apply_disambiguate_add_year_suffix(cite_ir, engine)
-  if not cite_ir.is_ambiguous or not self.disambiguate_add_year_suffix then
+  if not self.disambiguate_add_year_suffix then
     return cite_ir
   end
 
-  local ambiguous_same_output_irs = self:get_ambiguous_same_output_cite_irs(cite_ir, engine)
+  if cite_ir.is_ambiguous then
+    local ambiguous_same_output_irs = self:get_ambiguous_same_output_cite_irs(cite_ir, engine)
 
-  table.sort(ambiguous_same_output_irs, function (a, b)
-    -- return a.ir_index < b.ir_index
-    return a.reference["citation-number"] < b.reference["citation-number"]
-  end)
+    table.sort(ambiguous_same_output_irs, function (a, b)
+      -- return a.ir_index < b.ir_index
+      return a.reference["citation-number"] < b.reference["citation-number"]
+    end)
 
-  local disam_format = DisamStringFormat:new()
-
-  for _, ir_ in ipairs(ambiguous_same_output_irs) do
-    ir_.reference.year_suffix_number = nil
-  end
-
-  -- TODO: clear year-suffix after updateItems
-  local year_suffix_number = 0
-  for _, ir_ in ipairs(ambiguous_same_output_irs) do
-    if not ir_.reference.year_suffix_number then
-      year_suffix_number = year_suffix_number + 1
-      ir_.reference.year_suffix_number = year_suffix_number
-      ir_.reference["year-suffix"] = self:render_year_suffix(year_suffix_number)
+    for _, ir_ in ipairs(ambiguous_same_output_irs) do
+      ir_.reference.year_suffix_number = nil
     end
 
-    if not ir_.year_suffix_irs then
-      ir_.year_suffix_irs = ir_:collect_year_suffix_irs()
-      if #ir_.year_suffix_irs == 0 then
-        -- The style does not have a "year-suffix" variable.
-        -- Then the year-suffix is appended the first year rendered through cs:date or citation-label
-        local year_ir = ir_:find_first_year_ir()
-        if year_ir then
-          local year_suffix_ir = YearSuffix:new({}, self)
-          table.insert(year_ir.children, year_suffix_ir)
-          table.insert(ir_.year_suffix_irs, year_suffix_ir)
-        else
-          util.warning("No date variable for year-suffix")
-        end
+    -- TODO: clear year-suffix after updateItems
+    local year_suffix_number = 0
+    for _, ir_ in ipairs(ambiguous_same_output_irs) do
+      if not ir_.reference.year_suffix_number then
+        year_suffix_number = year_suffix_number + 1
+        ir_.reference.year_suffix_number = year_suffix_number
+        ir_.reference["year-suffix"] = self:render_year_suffix(year_suffix_number)
       end
+      self:render_year_suffix_into_ir(ir_)
     end
 
-    -- Render all the year-suffix irs.
-    for _, year_suffix_ir in ipairs(ir_.year_suffix_irs) do
-      year_suffix_ir.inlines = {PlainText:new(ir_.reference["year-suffix"])}
-      year_suffix_ir.year_suffix_number = ir_.reference.year_suffix_number
-      year_suffix_ir.group_var = GroupVar.Important
-    end
-
-    -- DisamStringFormat doesn't render YearSuffix and this can be skipped.
-    -- local inlines = ir_:flatten(disam_format)
-    -- local disam_str = disam_format:output(inlines, nil)
-    -- ir_.disam_str = disam_str
-    -- if not engine.cite_irs_by_output[disam_str] then
-    --   engine.cite_irs_by_output[disam_str] = {}
-    -- end
-    -- engine.cite_irs_by_output[disam_str][ir_.ir_index] = ir_
+    cite_ir.is_ambiguous = false
+  else
+    -- The cite IR may be rebuilt after the year suffix numbers have been
+    -- assigned (e.g. when the citation is reconstructed because the positions
+    -- have changed). In this case the year suffix still needs to be rendered
+    -- into the new IR. See <https://github.com/zepinglee/citeproc-lua/issues/104>.
+    self:render_year_suffix_into_ir(cite_ir)
   end
-
-  cite_ir.is_ambiguous = false
 
   return cite_ir
 end

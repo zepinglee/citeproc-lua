@@ -1,0 +1,242 @@
+>>===== MODE =====>>
+citation
+<<===== MODE =====<<
+
+
+>>===== DESCRIPTION =====>>
+<https://github.com/zepinglee/citeproc-lua/issues/104>
+<<===== DESCRIPTION =====<<
+
+
+>>===== RESULT =====>>
+..[0] (vgl. Parlamentsdirektion 2019b, S. 69–89)
+..[1] (vgl. Parlamentsdirektion 2018)
+..[2] (vgl. Parlamentsdirektion 2019a, S. 3)
+<<===== RESULT =====<<
+
+
+>>===== CITATIONS =====>>
+[
+    [
+        {
+            "citationID": "c1",
+            "citationItems": [
+                {
+                    "id": "parlamentsdirektion_stenographisches_2019",
+                    "label": "page",
+                    "locator": "69-89"
+                }
+            ],
+            "properties": {
+                "noteIndex": 0,
+                "prefix": "vgl. "
+            }
+        },
+        [],
+        []
+    ],
+    [
+        {
+            "citationID": "c2",
+            "citationItems": [
+                {
+                    "id": "parlamentsdirektion_volksbegehren_2018"
+                }
+            ],
+            "properties": {
+                "noteIndex": 0,
+                "prefix": "vgl. "
+            }
+        },
+        [
+            [
+                "c1",
+                0
+            ]
+        ],
+        []
+    ],
+    [
+        {
+            "citationID": "c3",
+            "citationItems": [
+                {
+                    "id": "parlamentsdirektion_selbstandiger_2019",
+                    "label": "page",
+                    "locator": "3"
+                }
+            ],
+            "properties": {
+                "noteIndex": 0,
+                "prefix": "vgl. "
+            }
+        },
+        [
+            [
+                "c1",
+                0
+            ],
+            [
+                "c2",
+                0
+            ]
+        ],
+        []
+    ]
+]
+<<===== CITATIONS =====<<
+
+
+>>===== CSL =====>>
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" demote-non-dropping-particle="sort-only" default-locale="de-AT">
+  <info>
+    <title>MW-Bachelorarbeit</title>
+    <id>http://www.zotero.org/styles/mw-bachelorarbeit</id>
+    <updated>2025-08-13T11:38:45+08:00</updated>
+  </info>
+  <locale xml:lang="de">
+    <terms>
+      <term name="et-al">et al.</term>
+      <term name="ibid">ebd.</term>
+    </terms>
+  </locale>
+  <macro name="anon">
+    <text term="anonymous" form="short" text-case="capitalize-first" strip-periods="true"/>
+  </macro>
+  <macro name="author">
+    <names variable="author" font-style="normal">
+      <name font-style="normal" delimiter="/" delimiter-precedes-last="always" name-as-sort-order="all">
+        <name-part name="family" font-style="normal"/>
+      </name>
+      <label form="short" prefix=" (" suffix=")" text-case="capitalize-first"/>
+      <substitute>
+        <names variable="editor"/>
+        <text macro="anon"/>
+      </substitute>
+    </names>
+  </macro>
+  <macro name="author-short">
+    <names variable="author">
+      <name form="short" delimiter="/" delimiter-precedes-last="always" initialize-with=". "/>
+      <substitute>
+        <names variable="editor"/>
+        <names variable="translator"/>
+        <text macro="anon"/>
+      </substitute>
+    </names>
+  </macro>
+  <macro name="year-date">
+    <choose>
+      <if variable="issued">
+        <date variable="issued">
+          <date-part name="year"/>
+        </date>
+      </if>
+      <else>
+        <text term="no date" form="short"/>
+      </else>
+    </choose>
+  </macro>
+  <citation et-al-min="4" et-al-use-first="1" disambiguate-add-names="true" disambiguate-add-givenname="true" disambiguate-add-year-suffix="true">
+    <layout prefix="(" suffix=")" delimiter="; ">
+      <choose>
+        <if position="ibid-with-locator">
+          <group delimiter=", ">
+            <text term="ibid" text-case="lowercase"/>
+            <text variable="locator" prefix="S. "/>
+          </group>
+        </if>
+        <else-if position="ibid">
+          <text term="ibid" text-case="lowercase"/>
+        </else-if>
+        <else>
+          <group delimiter=", ">
+            <group delimiter=" ">
+              <text macro="author-short"/>
+              <text macro="year-date"/>
+            </group>
+            <group>
+              <text variable="locator" prefix="S. "/>
+            </group>
+          </group>
+        </else>
+      </choose>
+    </layout>
+  </citation>
+  <bibliography et-al-min="5" et-al-use-first="4" entry-spacing="0" hanging-indent="true">
+    <sort>
+      <key macro="author"/>
+      <key macro="year-date"/>
+      <key variable="title"/>
+    </sort>
+    <layout suffix="."></layout>
+  </bibliography>
+</style>
+<<===== CSL =====<<
+
+
+>>===== INPUT =====>>
+[
+    {
+        "id": "parlamentsdirektion_stenographisches_2019",
+        "type": "webpage",
+        "title": "Stenographisches Protokoll der 84. Sitzung des Nationalrats vom 2. Juli 2019 (84/NRSITZ XXVI. GP)",
+        "author": [
+            {
+                "family": "Parlamentsdirektion",
+                "literal": "Parlamentsdirektion"
+            }
+        ],
+        "issued": {
+            "date-parts": [
+                [
+                    2019,
+                    2
+                ]
+            ]
+        },
+        "language": "de"
+    },
+    {
+        "id": "parlamentsdirektion_volksbegehren_2018",
+        "type": "webpage",
+        "title": "Volksbegehren „Don't smoke“ (434. d.B. XXVII GP.)",
+        "author": [
+            {
+                "family": "Parlamentsdirektion",
+                "literal": "Parlamentsdirektion"
+            }
+        ],
+        "issued": {
+            "date-parts": [
+                [
+                    2018,
+                    11
+                ]
+            ]
+        },
+        "language": "de"
+    },
+    {
+        "id": "parlamentsdirektion_selbstandiger_2019",
+        "type": "webpage",
+        "title": "Selbständiger Antrag der Abgeordneten Dr. Pamela Rendi-Wagner",
+        "author": [
+            {
+                "family": "Parlamentsdirektion",
+                "literal": "Parlamentsdirektion"
+            }
+        ],
+        "issued": {
+            "date-parts": [
+                [
+                    2019,
+                    12
+                ]
+            ]
+        },
+        "language": "de"
+    }
+]
+<<===== INPUT =====<<
