@@ -69,6 +69,11 @@
             "source": "biblatex",
             "type": "name"
         },
+        "agency": {
+            "csl": null,
+            "source": "hibl.dbx",
+            "type": "literal"
+        },
         "alternatetitle": {
             "csl": null,
             "source": "fiwi.dbx",
@@ -127,6 +132,10 @@
         "applicant": {
             "csl": null,
             "source": "seuthesix.bst"
+        },
+        "applicationnumber": {
+            "csl": null,
+            "source": "gbt7714-numeric.bst"
         },
         "arachne": {
             "csl": null,
@@ -576,6 +585,11 @@
             "csl": null,
             "source": "abntex2-alf.bst"
         },
+        "congress": {
+            "csl": null,
+            "source": "hibl.dbx",
+            "type": "literal"
+        },
         "container-author": {
             "csl": "container-author",
             "source": "csl"
@@ -618,7 +632,13 @@
         },
         "country": {
             "csl": "jurisdiction",
-            "source": "adrbirthday.bst"
+            "source": "adrbirthday.bst",
+            "type": "literal"
+        },
+        "court": {
+            "csl": null,
+            "source": "hibl.dbx",
+            "type": "literal"
         },
         "credits": {
             "csl": null,
@@ -630,6 +650,10 @@
             "notes": "Inherits data from a parent entry.",
             "source": "biblatex",
             "type": "entrykey"
+        },
+        "cstr": {
+            "csl": null,
+            "source": "gbt7714-numeric.bst"
         },
         "curator": {
             "csl": "curator",
@@ -643,6 +667,11 @@
         "custom": {
             "csl": "custom",
             "source": "csl"
+        },
+        "d": {
+            "csl": null,
+            "source": "hibl.dbx",
+            "type": "literal"
         },
         "dataset": {
             "csl": null,
@@ -671,6 +700,16 @@
         "dateb": {
             "csl": null,
             "source": "mla.dbx",
+            "type": "literal"
+        },
+        "datemodifier": {
+            "csl": null,
+            "source": "sbl.dbx",
+            "type": "literal"
+        },
+        "datetext": {
+            "csl": null,
+            "source": "hibl.dbx",
             "type": "literal"
         },
         "datetype": {
@@ -703,9 +742,15 @@
             "source": "biblatex-juradiss.dbx",
             "type": "literal"
         },
+        "defaultopt": {
+            "csl": null,
+            "source": "hibl.dbx",
+            "type": "literal"
+        },
         "definition": {
             "csl": null,
-            "source": "glsplain.bst"
+            "source": "glsplain.bst",
+            "type": "literal"
         },
         "degree": {
             "csl": null,
@@ -734,6 +779,11 @@
             "csl": "dimensions",
             "source": "abntex2-alf.bst"
         },
+        "din": {
+            "csl": null,
+            "source": "iso-alphabetic.dbx",
+            "type": "literal"
+        },
         "director": {
             "csl": "director",
             "source": "apa6.dbx",
@@ -751,6 +801,11 @@
         "division": {
             "csl": "division",
             "source": "csl"
+        },
+        "docket": {
+            "csl": null,
+            "source": "hibl.dbx",
+            "type": "literal"
         },
         "doi": {
             "csl": "DOI",
@@ -839,14 +894,34 @@
             "source": "biblatex",
             "type": "key"
         },
+        "edn": {
+            "csl": null,
+            "source": "biblatex-gost.dbx",
+            "type": "verbatim"
+        },
         "eid": {
             "csl": "number",
             "source": "biblatex",
             "type": "literal"
         },
+        "eisbn": {
+            "csl": null,
+            "source": "iso-alphabetic.dbx",
+            "type": "literal"
+        },
+        "eissn": {
+            "csl": null,
+            "source": "iso-alphabetic.dbx",
+            "type": "literal"
+        },
         "email": {
             "csl": null,
             "source": "adrbirthday.bst"
+        },
+        "enbanc": {
+            "csl": null,
+            "source": "hibl.dbx",
+            "type": "literal"
         },
         "endbookyear": {
             "csl": null,
@@ -874,6 +949,10 @@
             "csl": null,
             "source": "apacite.bst"
         },
+        "entrymediumid": {
+            "csl": null,
+            "source": "gbt7714-numeric.bst"
+        },
         "entryset": {
             "csl": null,
             "notes": "Not supported.",
@@ -885,6 +964,10 @@
             "notes": "May be used to determine the entry type (article-magazine).",
             "source": "biblatex",
             "type": "literal"
+        },
+        "entrytypeid": {
+            "csl": null,
+            "source": "gbt7714-numeric.bst"
         },
         "epilog": {
             "csl": null,
@@ -1209,6 +1292,11 @@
             "csl": null,
             "source": "opcit.bst"
         },
+        "hereinafter": {
+            "csl": null,
+            "source": "hibl.dbx",
+            "type": "literal"
+        },
         "holder": {
             "csl": null,
             "source": "biblatex",
@@ -1231,6 +1319,11 @@
             "csl": null,
             "notes": "Check if a URL is contained.",
             "source": "bibtex",
+            "type": "literal"
+        },
+        "hyphenate": {
+            "csl": null,
+            "source": "hibl.dbx",
             "type": "literal"
         },
         "hyphenation": {
@@ -1264,6 +1357,11 @@
         "impression": {
             "csl": null,
             "source": "iran-unsrt.bst"
+        },
+        "in": {
+            "csl": null,
+            "source": "hibl.dbx",
+            "type": "literal"
         },
         "inafterword": {
             "csl": null,
@@ -1306,9 +1404,24 @@
             "source": "archaeologie.dbx",
             "type": "name"
         },
+        "inlinedefendant": {
+            "csl": null,
+            "source": "hibl.dbx",
+            "type": "literal"
+        },
         "institution": {
             "csl": "publisher",
             "source": "bibtex",
+            "type": "literal"
+        },
+        "interest": {
+            "csl": null,
+            "source": "enslyonreview.dbx",
+            "type": "literal"
+        },
+        "interestnote": {
+            "csl": null,
+            "source": "enslyonreview.dbx",
             "type": "literal"
         },
         "internalsortbook": {
@@ -1421,6 +1534,16 @@
         "issued": {
             "csl": "issued",
             "source": "csl"
+        },
+        "issuedate": {
+            "csl": null,
+            "source": "hibl.dbx",
+            "type": "date"
+        },
+        "issuedatetext": {
+            "csl": null,
+            "source": "hibl.dbx",
+            "type": "literal"
         },
         "issues": {
             "csl": null,
@@ -1572,7 +1695,8 @@
         },
         "lccn": {
             "csl": null,
-            "source": "is-abbrv.bst"
+            "source": "is-abbrv.bst",
+            "type": "literal"
         },
         "library": {
             "csl": null,
@@ -1705,7 +1829,7 @@
         },
         "mark": {
             "csl": null,
-            "source": "gbt7714-numerical.bst"
+            "source": "gbt7714-numeric.bst"
         },
         "max.best.papers": {
             "csl": null,
@@ -1722,7 +1846,7 @@
         },
         "medium": {
             "csl": "medium",
-            "source": "gbt7714-numerical.bst"
+            "source": "gbt7714-numeric.bst"
         },
         "meeting": {
             "csl": null,
@@ -1861,6 +1985,11 @@
             "csl": null,
             "source": "jox.bst"
         },
+        "noetal": {
+            "csl": null,
+            "source": "hibl.dbx",
+            "type": "literal"
+        },
         "nojournalcomma": {
             "csl": null,
             "source": "tugboat.bst"
@@ -1961,6 +2090,11 @@
             "source": "biblatex",
             "type": "option"
         },
+        "opturl": {
+            "csl": null,
+            "source": "hibl.dbx",
+            "type": "literal"
+        },
         "opublisher": {
             "csl": "original-publisher",
             "source": "achicago.bst"
@@ -1987,6 +2121,11 @@
         "origdate+an": {
             "csl": null,
             "source": "aefkw.dbx",
+            "type": "literal"
+        },
+        "origdatetext": {
+            "csl": null,
+            "source": "hibl.dbx",
             "type": "literal"
         },
         "origdatetype": {
@@ -2079,6 +2218,11 @@
             "source": "aefkw.dbx",
             "type": "date"
         },
+        "origsect": {
+            "csl": null,
+            "source": "hibl.dbx",
+            "type": "literal"
+        },
         "origtitle": {
             "csl": "original-title",
             "source": "biblatex",
@@ -2092,6 +2236,11 @@
         "oyear": {
             "csl": null,
             "source": "achicago.bst"
+        },
+        "p": {
+            "csl": null,
+            "source": "hibl.dbx",
+            "type": "literal"
         },
         "page": {
             "csl": "page",
@@ -2124,10 +2273,20 @@
             "csl": null,
             "source": "IEEEtran.bst"
         },
+        "parallel": {
+            "csl": null,
+            "source": "hibl.dbx",
+            "type": "literal"
+        },
         "pardate": {
             "csl": null,
             "source": "oxalph.dbx",
             "type": "date"
+        },
+        "paren": {
+            "csl": null,
+            "source": "hibl.dbx",
+            "type": "literal"
         },
         "parpages": {
             "csl": null,
@@ -2181,6 +2340,11 @@
         "peerreview": {
             "csl": null,
             "source": "publist.dbx",
+            "type": "literal"
+        },
+        "percuriam": {
+            "csl": null,
+            "source": "hibl.dbx",
             "type": "literal"
         },
         "performer": {
@@ -2255,7 +2419,8 @@
         },
         "printing": {
             "csl": null,
-            "source": "dk-abbrv.bst"
+            "source": "dk-abbrv.bst",
+            "type": "literal"
         },
         "printing-number": {
             "csl": "printing-number",
@@ -2404,6 +2569,11 @@
             "csl": null,
             "source": "software.dbx",
             "type": "uri"
+        },
+        "reprinted": {
+            "csl": null,
+            "source": "hibl.dbx",
+            "type": "literal"
         },
         "reprinted-from": {
             "csl": null,
@@ -2735,6 +2905,11 @@
             "csl": null,
             "source": "apsrev4-2.bst"
         },
+        "slip": {
+            "csl": null,
+            "source": "hibl.dbx",
+            "type": "literal"
+        },
         "smfprice": {
             "csl": null,
             "source": "gzt.dbx",
@@ -2856,6 +3031,11 @@
             "csl": null,
             "source": "adrbirthday.bst"
         },
+        "struct": {
+            "csl": null,
+            "source": "hibl.dbx",
+            "type": "literal"
+        },
         "subarchive": {
             "csl": null,
             "source": "jurabib.bst"
@@ -2868,6 +3048,11 @@
             "csl": null,
             "source": "aefkw.dbx",
             "type": "integer"
+        },
+        "subsequent": {
+            "csl": null,
+            "source": "hibl.dbx",
+            "type": "literal"
         },
         "subseries": {
             "csl": null,
@@ -2949,7 +3134,8 @@
         },
         "text": {
             "csl": null,
-            "source": "apacite.bst"
+            "source": "apacite.bst",
+            "type": "literal"
         },
         "thesisdate": {
             "csl": null,
@@ -3014,6 +3200,11 @@
             "source": "mla.dbx",
             "type": "literal"
         },
+        "to": {
+            "csl": null,
+            "source": "hibl.dbx",
+            "type": "name"
+        },
         "totalpages": {
             "csl": null,
             "source": "aomalpha.bst"
@@ -3025,6 +3216,41 @@
         "transjournal": {
             "csl": null,
             "source": "iopart-num.bst"
+        },
+        "translatedbooksubtitle": {
+            "csl": null,
+            "source": "sbl.dbx",
+            "type": "literal"
+        },
+        "translatedbooktitle": {
+            "csl": null,
+            "source": "sbl.dbx",
+            "type": "literal"
+        },
+        "translatedmainsubtitle": {
+            "csl": null,
+            "source": "sbl.dbx",
+            "type": "literal"
+        },
+        "translatedmaintitle": {
+            "csl": null,
+            "source": "sbl.dbx",
+            "type": "literal"
+        },
+        "translatedshorttitle": {
+            "csl": null,
+            "source": "sbl.dbx",
+            "type": "literal"
+        },
+        "translatedsubtitle": {
+            "csl": null,
+            "source": "sbl.dbx",
+            "type": "literal"
+        },
+        "translatedtitle": {
+            "csl": null,
+            "source": "sbl.dbx",
+            "type": "literal"
         },
         "translateyear": {
             "csl": null,
@@ -3226,6 +3452,10 @@
             "source": "mla.dbx",
             "type": "literal"
         },
+        "versiontie": {
+            "csl": null,
+            "source": "tugboat.bst"
+        },
         "versiontype": {
             "csl": null,
             "source": "asmeconf.bst"
@@ -3260,6 +3490,15 @@
         "volumetitle": {
             "csl": "volume-title",
             "source": "iopart-num.bst"
+        },
+        "volumetotal": {
+            "csl": null,
+            "source": "gbt7714-numeric.bst"
+        },
+        "website": {
+            "csl": null,
+            "source": "sbl.dbx",
+            "type": "literal"
         },
         "with": {
             "csl": null,
@@ -3380,6 +3619,11 @@
             "notes": "Establishes a parent-child relationship in biblatex, but without inheriting data => no need to parse this.",
             "source": "biblatex",
             "type": "entrykey"
+        },
+        "xrefstring": {
+            "csl": null,
+            "source": "sbl.dbx",
+            "type": "literal"
         },
         "year": {
             "csl": "issued",
@@ -3718,9 +3962,25 @@
         "volumes": "number-of-volumes"
     },
     "types": {
+        "abbrev": {
+            "csl": null,
+            "source": "hibl.dbx"
+        },
+        "abbreviation": {
+            "csl": null,
+            "source": "sbl.dbx"
+        },
         "abstract": {
             "csl": null,
             "source": "biblatex-cv.dbx"
+        },
+        "admincase": {
+            "csl": null,
+            "source": "hibl.dbx"
+        },
+        "alias": {
+            "csl": null,
+            "source": "hibl.dbx"
         },
         "ancienttext": {
             "csl": "classic",
@@ -3733,7 +3993,7 @@
         },
         "archive": {
             "csl": "collection",
-            "source": "gbt7714-numerical.bst"
+            "source": "gbt7714-numeric.bst"
         },
         "article": {
             "csl": "article-journal",
@@ -3858,6 +4118,10 @@
             "csl": "pamphlet",
             "source": "thesnumb.bst"
         },
+        "casedoc": {
+            "csl": null,
+            "source": "hibl.dbx"
+        },
         "catalog": {
             "csl": null,
             "source": "arthistory-bonn.dbx"
@@ -3869,6 +4133,10 @@
         "chapter": {
             "csl": "chapter",
             "source": "csl"
+        },
+        "citecontainer": {
+            "csl": null,
+            "source": "hibl.dbx"
         },
         "classic": {
             "csl": "classic",
@@ -3913,9 +4181,25 @@
             "csl": "paper-conference",
             "source": "sbl.dbx"
         },
+        "congdoc": {
+            "csl": null,
+            "source": "hibl.dbx"
+        },
+        "const": {
+            "csl": null,
+            "source": "hibl.dbx"
+        },
+        "constamend": {
+            "csl": null,
+            "source": "hibl.dbx"
+        },
         "constitution": {
             "csl": "legislation",
             "source": "apa.dbx"
+        },
+        "courtdoc": {
+            "csl": null,
+            "source": "hibl.dbx"
         },
         "ctan": {
             "csl": "software",
@@ -3951,7 +4235,7 @@
         },
         "database": {
             "csl": "dataset",
-            "source": "gbt7714-numerical.bst"
+            "source": "gbt7714-numeric.bst"
         },
         "dataset": {
             "csl": "dataset",
@@ -4021,6 +4305,10 @@
         "gitcommit": {
             "csl": null,
             "source": "gitlog.dbx"
+        },
+        "govdoc": {
+            "csl": null,
+            "source": "hibl.dbx"
         },
         "govpub": {
             "csl": "regulation",
@@ -4208,6 +4496,10 @@
             "csl": "book",
             "source": "jurabib.bst"
         },
+        "magart": {
+            "csl": null,
+            "source": "hibl.dbx"
+        },
         "majorthesis": {
             "csl": "thesis",
             "source": "achicago.bst"
@@ -4249,7 +4541,7 @@
         },
         "monograph": {
             "csl": "book",
-            "source": "gbt7714-numerical.bst"
+            "source": "gbt7714-numeric.bst"
         },
         "monography": {
             "csl": "book",
@@ -4309,7 +4601,7 @@
         },
         "newspaper": {
             "csl": "article-newspaper",
-            "source": "gbt7714-numerical.bst"
+            "source": "gbt7714-numeric.bst"
         },
         "online": {
             "csl": "webpage",
@@ -4366,12 +4658,16 @@
         "preprint": {
             "csl": "article",
             "notes": "Use for preprints, working papers, and similar works posted on a platform where some level of persistence or stewardship is expected (e.g. arXiv or other preprint repositories, working paper series).",
-            "source": "gbt7714-numerical.bst"
+            "source": "gbt7714-numeric.bst"
         },
         "presentation": {
             "csl": "speech",
             "notes": "A speech or other presentation (e.g. a paper, talk, poster, or symposium at a conference).",
             "source": "apsrev4-2.bst"
+        },
+        "pressrelease": {
+            "csl": null,
+            "source": "hibl.dbx"
         },
         "proceedings": {
             "csl": "book",
@@ -4384,6 +4680,10 @@
         "reference": {
             "csl": "book",
             "source": "biblatex"
+        },
+        "regcode": {
+            "csl": null,
+            "source": "hibl.dbx"
         },
         "regulation": {
             "csl": "regulation",
@@ -4411,6 +4711,10 @@
             "source": "biblatex-cv.dbx"
         },
         "seminarpaper": {
+            "csl": null,
+            "source": "sbl.dbx"
+        },
+        "series": {
             "csl": null,
             "source": "sbl.dbx"
         },
@@ -4448,6 +4752,18 @@
             "csl": "standard",
             "notes": "New in CSL v1.0.2.",
             "source": "biblatex"
+        },
+        "statcode": {
+            "csl": null,
+            "source": "hibl.dbx"
+        },
+        "statsess": {
+            "csl": null,
+            "source": "hibl.dbx"
+        },
+        "stattitle": {
+            "csl": null,
+            "source": "hibl.dbx"
         },
         "string": {
             "csl": null,
@@ -4490,6 +4806,10 @@
             "csl": "standard",
             "notes": "New in CSL v1.0.2.",
             "source": "udesoftec.bst"
+        },
+        "test": {
+            "csl": null,
+            "source": "ua-jecon.bst"
         },
         "thesis": {
             "csl": "thesis",

@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.3] - 2026-12-13
+
 ### Added
 
 - Document the BibTeX to CSL-JSON conversion of `citeproc-lua` in the help message, man page, README, and manual ([#117](https://github.com/zepinglee/citeproc-lua/issues/117)).
@@ -21,15 +23,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.9.2] - 2026-03-24
 
-## Fixed
+### Fixed
 
-- Fix a bug of `subsequent-author-substitute` when different names have same `et-al` forms ([tex.sx#756102](https://tex.stackexchange.com/q/756102/82731)).
+- Fix a bug of `subsequent-author-substitute` when different names have the same `et-al` forms ([tex.sx#756102](https://tex.stackexchange.com/q/756102/82731)).
 
 ## [0.9.1] - 2025-11-30
 
 ### Added
 
-- Added option `use-bbl` to allow users to load modified bibliography when using LuaTeX ([#108](https://github.com/zepinglee/citeproc-lua/issues/108), [tex.sx/754349](https://tex.stackexchange.com/q/754349/82731)).
+- Add option `use-bbl` to allow users to load modified bibliography when using LuaTeX ([#108](https://github.com/zepinglee/citeproc-lua/issues/108), [tex.sx/754349](https://tex.stackexchange.com/q/754349/82731)).
 
 ## [0.9.0] - 2025-11-06
 
@@ -65,7 +67,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Suppress \newrefsection in bib heading ([#93](https://github.com/zepinglee/citeproc-lua/issues/93)).
+- Suppress `\newrefsection` in bib heading ([#93](https://github.com/zepinglee/citeproc-lua/issues/93)).
 
 ### Fixed
 
@@ -77,8 +79,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Convert BibTeX entry keys to NFC
-- The entry keys are case-folded for comparing.
+- Convert BibTeX entry keys to NFC.
+- The entry keys are case-folded for comparison.
 - Add citation option `unsorted`.
 
 ### Fixed
@@ -88,14 +90,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Bib2csl: Map `shorthand` field to CSL `citation-label` variable.
 - BibTeX parser: Fix hyphen in family name.
 - Fix a bug in EDTF parsing.
-- Bib2csl: Fix a sentence case conversion bug that words after colons are not capitalized.
+- Bib2csl: Fix a sentence case conversion bug where words after colons are not capitalized.
 - Fix an error when `hyperref` is loaded before CSL ([#91](https://github.com/zepinglee/citeproc-lua/issues/91)).
 
 ## [0.7.0] - 2025-02-23
 
 ### Added
 
-- Add `journal-abbreviation` option to `\addbibresource` command to disable searching abbreviations of journal titles ([#85](https://github.com/zepinglee/citeproc-lua/issues/85)).
+- Add `journal-abbreviation` option to `\addbibresource` command to disable searching for abbreviations of journal titles ([#85](https://github.com/zepinglee/citeproc-lua/issues/85)).
 
 ### Fixed
 
@@ -123,13 +125,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- The locator in citation is converted to HTML-like tagged string ([#78](https://github.com/zepinglee/citeproc-lua/issues/78)).
+- The locator in a citation is converted to an HTML-like tagged string ([#78](https://github.com/zepinglee/citeproc-lua/issues/78)).
 
 ## [0.6.4] - 2024-09-15
 
 ### Fixed
 
-- Refactor `processCitationCluster()` to fix unexpected nil ([#77](https://github.com/zepinglee/citeproc-lua/issues/77)).
+- Refactor `processCitationCluster()` to fix unexpected `nil` ([#77](https://github.com/zepinglee/citeproc-lua/issues/77)).
 
 ## [0.6.3] - 2024-08-28
 
@@ -192,22 +194,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Add normal paragraph style for list of references ([#60](https://github.com/zepinglee/citeproc-lua/discussions/60)).
-
 - Add `bib-par-indent` option for the amount of paragraph indentation.
 
 ## [0.4.8] - 2024-03-12
 
 ### Fixed
 
-- Fix unexpected "nil" with empty page ([#58](https://github.com/zepinglee/citeproc-lua/issues/58)).
+- Fix unexpected `nil` with empty page ([#58](https://github.com/zepinglee/citeproc-lua/issues/58)).
 
 ## [0.4.7] - 2024-03-10
 
 ### Added
 
-- Add support of biblatex's extended name format ([#48](https://github.com/zepinglee/citeproc-lua/issues/48)).
-
-- Add `\citeyearpar` and `\parencite*`  commands ([#52](https://github.com/zepinglee/citeproc-lua/issues/52)).
+- Add support for biblatex's extended name format ([#48](https://github.com/zepinglee/citeproc-lua/issues/48)).
+- Add `\citeyearpar` and `\parencite*` commands ([#52](https://github.com/zepinglee/citeproc-lua/issues/52)).
 
 ### Fixed
 
@@ -217,7 +217,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- Define an internal variable
+- Define an internal variable.
 
 ## [0.4.5] - 2023-10-05
 
@@ -256,7 +256,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Fix a bug with `<text variable="locator">` in `<bibliography>` ([#39](https://github.com/zepinglee/citeproc-lua/issues/39)).
-- Fix missing `$` errors caused by underscores in citations keys.
+- Fix missing `$` errors caused by underscores in citation keys.
 - Fix a conflict of already defined `\@currentHref` due to changes in LaTeX2e kernel 2023-06-01 ([latex3/latex2e#pr956](https://github.com/latex3/latex2e/pull/956)).
 
 ## [0.4.1] - 2023-04-12
@@ -285,7 +285,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Fix missing warning of empty citation ([latex3/latex2e#790](https://github.com/latex3/latex2e/issues/790)).
-- Fix url link of PMCID.
+- Fix URL link of PMCID.
 - Fix an error of LaTeX commands in cite prefix ([#36](https://github.com/zepinglee/citeproc-lua/issues/36)).
 - Fix invalid `bib-item-sep` option.
 - Fix the delimiter of `cs:choose` in deeper levels.
@@ -300,12 +300,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- The "-locator" suffixes are removed from the `article-locator` and `title-locator` options.
-- The LaTeX markups in citation prefix is now correctly precessed ([#33](https://github.com/zepinglee/citeproc-lua/issues/33)).
+- The `-locator` suffixes are removed from the `article-locator` and `title-locator` options.
+- The LaTeX markups in citation prefix are now correctly processed ([#33](https://github.com/zepinglee/citeproc-lua/issues/33)).
 
 ### Fixed
 
-- Fix an error in checking the plurity of `number-of-pages` ([#27](https://github.com/zepinglee/citeproc-lua/issues/27)).
+- Fix an error in checking the plurality of `number-of-pages` ([#27](https://github.com/zepinglee/citeproc-lua/issues/27)).
 - Fix an error in converting value `"2nd"` to its ordinal form ([#27](https://github.com/zepinglee/citeproc-lua/issues/27)).
 - Fix missing DOI prefix when used with `hyperref` ([#28](https://github.com/zepinglee/citeproc-lua/issues/28)).
 - Fix special characters (`#` and `%`) in URL ([#30](https://github.com/zepinglee/citeproc-lua/issues/30)).
@@ -321,7 +321,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Rewrite BibTeX parser with `lpeg`. The accent letters are now converted to unicode.
+- Rewrite BibTeX parser with `lpeg`. The accent letters are now converted to Unicode.
 
 ### Fixed
 
@@ -337,7 +337,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - The `citeproc` executable is renamed to `citeproc-lua` to avoid conflicts with other processor implementations.
 - Package configuration can also be given in the package loading options.
-- A warning is raised instead of and error in case of duplicate entry keys ([#14](https://github.com/zepinglee/citeproc-lua/issues/14)).
+- A warning is raised instead of an error in case of duplicate entry keys ([#14](https://github.com/zepinglee/citeproc-lua/issues/14)).
 
 ### Fixed
 
@@ -366,9 +366,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial CTAN release.
 
-[Unreleased]: https://github.com/zepinglee/citeproc-lua/compare/v0.9.2...HEAD
-[0.9.2]: https://github.com/zepinglee/citeproc-lua/compare/v0.9.1...vv0.9.2
-[0.9.1]: https://github.com/zepinglee/citeproc-lua/compare/v0.9.0...vv0.9.1
+[Unreleased]: https://github.com/zepinglee/citeproc-lua/compare/v0.9.3...HEAD
+[0.9.3]: https://github.com/zepinglee/citeproc-lua/compare/v0.9.2...v0.9.3
+[0.9.2]: https://github.com/zepinglee/citeproc-lua/compare/v0.9.1...v0.9.2
+[0.9.1]: https://github.com/zepinglee/citeproc-lua/compare/v0.9.0...v0.9.1
 [0.9.0]: https://github.com/zepinglee/citeproc-lua/compare/v0.8.3...v0.9.0
 [0.8.3]: https://github.com/zepinglee/citeproc-lua/compare/v0.8.2...v0.8.3
 [0.8.2]: https://github.com/zepinglee/citeproc-lua/compare/v0.8.1...v0.8.2

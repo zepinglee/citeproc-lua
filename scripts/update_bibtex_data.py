@@ -171,11 +171,17 @@ class BibData(OrderedDict):
         with open(path) as f:
             contents = f.read()
 
+        # Remove TeX comments before parsing. Otherwise a comment line inside
+        # a comma-separated list of entry types or fields is treated as part
+        # of the following item, e.g. generating a field named
+        # "% These exist just to stop biblatex warningsortkey".
+        contents = re.sub(r'(?<!\\)%.*$', '', contents, flags=re.MULTILINE)
+
         for match in re.finditer(
                 r'\\DeclareDatamodelEntrytypes(\[.*\])?\{(([^}]|\s)*)\}',
                 contents):
             for entry_type in match.group(2).split(','):
-                entry_type = entry_type.strip()
+                entry_type = re.sub(r'\s+', '', entry_type)
                 if entry_type and entry_type not in self['types']:
                     self['types'][entry_type] = {
                         'csl': None,
@@ -190,8 +196,7 @@ class BibData(OrderedDict):
                 continue
             field_type = field_type.group(1)
             for field in match.group(3).split(','):
-                field = re.sub(r'[^\n]\r?\n\s*', '', field)
-                field = field.strip()
+                field = re.sub(r'\s+', '', field)
                 if field in ['', '#1deleted'] :
                     continue
                 if field not in self['fields']:

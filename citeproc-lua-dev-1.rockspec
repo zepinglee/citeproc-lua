@@ -13,9 +13,9 @@ description = {
 }
 dependencies = {
    "lua >= 5.3",
-   "api7-lua-tinyyaml>=0.4.3",
+   "api7-lua-tinyyaml >= 0.4.3",
    "datafile >= 0.8",
-   "lpeg >= 1.0.2",
+   "lpeg >= 1.0.1",
    -- "lua-uca >= 0.1",
    "luautf8 >= 0.1"
    -- "mhluaxml >= 0.1"

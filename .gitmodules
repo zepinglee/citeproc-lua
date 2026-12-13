@@ -30,3 +30,6 @@
 [submodule "tests/locales"]
 	path = tests/locales
 	url = https://github.com/citation-style-language/locales.git
+[submodule "submodules/styles"]
+	path = submodules/styles
+	url = https://github.com/zotero/bundled-styles.git

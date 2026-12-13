@@ -3,9 +3,25 @@
 return {
   description = "BibTeX CSL mapping",
   types = {
+    abbrev = {
+      csl = nil,
+      source = "hibl.dbx",
+    },
+    abbreviation = {
+      csl = nil,
+      source = "sbl.dbx",
+    },
     abstract = {
       csl = nil,
       source = "biblatex-cv.dbx",
+    },
+    admincase = {
+      csl = nil,
+      source = "hibl.dbx",
+    },
+    alias = {
+      csl = nil,
+      source = "hibl.dbx",
     },
     ancienttext = {
       csl = "classic",
@@ -18,7 +34,7 @@ return {
     },
     archive = {
       csl = "collection",
-      source = "gbt7714-numerical.bst",
+      source = "gbt7714-numeric.bst",
     },
     article = {
       csl = "article-journal",
@@ -143,6 +159,10 @@ return {
       csl = "pamphlet",
       source = "thesnumb.bst",
     },
+    casedoc = {
+      csl = nil,
+      source = "hibl.dbx",
+    },
     catalog = {
       csl = nil,
       source = "arthistory-bonn.dbx",
@@ -154,6 +174,10 @@ return {
     chapter = {
       csl = "chapter",
       source = "csl",
+    },
+    citecontainer = {
+      csl = nil,
+      source = "hibl.dbx",
     },
     classic = {
       csl = "classic",
@@ -198,9 +222,25 @@ return {
       csl = "paper-conference",
       source = "sbl.dbx",
     },
+    congdoc = {
+      csl = nil,
+      source = "hibl.dbx",
+    },
+    const = {
+      csl = nil,
+      source = "hibl.dbx",
+    },
+    constamend = {
+      csl = nil,
+      source = "hibl.dbx",
+    },
     constitution = {
       csl = "legislation",
       source = "apa.dbx",
+    },
+    courtdoc = {
+      csl = nil,
+      source = "hibl.dbx",
     },
     ctan = {
       csl = "software",
@@ -236,7 +276,7 @@ return {
     },
     database = {
       csl = "dataset",
-      source = "gbt7714-numerical.bst",
+      source = "gbt7714-numeric.bst",
     },
     dataset = {
       csl = "dataset",
@@ -306,6 +346,10 @@ return {
     gitcommit = {
       csl = nil,
       source = "gitlog.dbx",
+    },
+    govdoc = {
+      csl = nil,
+      source = "hibl.dbx",
     },
     govpub = {
       csl = "regulation",
@@ -493,6 +537,10 @@ return {
       csl = "book",
       source = "jurabib.bst",
     },
+    magart = {
+      csl = nil,
+      source = "hibl.dbx",
+    },
     majorthesis = {
       csl = "thesis",
       source = "achicago.bst",
@@ -534,7 +582,7 @@ return {
     },
     monograph = {
       csl = "book",
-      source = "gbt7714-numerical.bst",
+      source = "gbt7714-numeric.bst",
     },
     monography = {
       csl = "book",
@@ -594,7 +642,7 @@ return {
     },
     newspaper = {
       csl = "article-newspaper",
-      source = "gbt7714-numerical.bst",
+      source = "gbt7714-numeric.bst",
     },
     online = {
       csl = "webpage",
@@ -651,12 +699,16 @@ return {
     preprint = {
       csl = "article",
       notes = "Use for preprints, working papers, and similar works posted on a platform where some level of persistence or stewardship is expected (e.g. arXiv or other preprint repositories, working paper series).",
-      source = "gbt7714-numerical.bst",
+      source = "gbt7714-numeric.bst",
     },
     presentation = {
       csl = "speech",
       notes = "A speech or other presentation (e.g. a paper, talk, poster, or symposium at a conference).",
       source = "apsrev4-2.bst",
+    },
+    pressrelease = {
+      csl = nil,
+      source = "hibl.dbx",
     },
     proceedings = {
       csl = "book",
@@ -669,6 +721,10 @@ return {
     reference = {
       csl = "book",
       source = "biblatex",
+    },
+    regcode = {
+      csl = nil,
+      source = "hibl.dbx",
     },
     regulation = {
       csl = "regulation",
@@ -696,6 +752,10 @@ return {
       source = "biblatex-cv.dbx",
     },
     seminarpaper = {
+      csl = nil,
+      source = "sbl.dbx",
+    },
+    series = {
       csl = nil,
       source = "sbl.dbx",
     },
@@ -733,6 +793,18 @@ return {
       csl = "standard",
       notes = "New in CSL v1.0.2.",
       source = "biblatex",
+    },
+    statcode = {
+      csl = nil,
+      source = "hibl.dbx",
+    },
+    statsess = {
+      csl = nil,
+      source = "hibl.dbx",
+    },
+    stattitle = {
+      csl = nil,
+      source = "hibl.dbx",
     },
     string = {
       csl = nil,
@@ -775,6 +847,10 @@ return {
       csl = "standard",
       notes = "New in CSL v1.0.2.",
       source = "udesoftec.bst",
+    },
+    test = {
+      csl = nil,
+      source = "ua-jecon.bst",
     },
     thesis = {
       csl = "thesis",
@@ -889,6 +965,11 @@ return {
       source = "biblatex",
       type = "name",
     },
+    agency = {
+      csl = nil,
+      source = "hibl.dbx",
+      type = "literal",
+    },
     alternatetitle = {
       csl = nil,
       source = "fiwi.dbx",
@@ -947,6 +1028,10 @@ return {
     applicant = {
       csl = nil,
       source = "seuthesix.bst",
+    },
+    applicationnumber = {
+      csl = nil,
+      source = "gbt7714-numeric.bst",
     },
     arachne = {
       csl = nil,
@@ -1396,6 +1481,11 @@ return {
       csl = nil,
       source = "abntex2-alf.bst",
     },
+    congress = {
+      csl = nil,
+      source = "hibl.dbx",
+      type = "literal",
+    },
     ["container-author"] = {
       csl = "container-author",
       source = "csl",
@@ -1439,6 +1529,12 @@ return {
     country = {
       csl = "jurisdiction",
       source = "adrbirthday.bst",
+      type = "literal",
+    },
+    court = {
+      csl = nil,
+      source = "hibl.dbx",
+      type = "literal",
     },
     credits = {
       csl = nil,
@@ -1450,6 +1546,10 @@ return {
       notes = "Inherits data from a parent entry.",
       source = "biblatex",
       type = "entrykey",
+    },
+    cstr = {
+      csl = nil,
+      source = "gbt7714-numeric.bst",
     },
     curator = {
       csl = "curator",
@@ -1463,6 +1563,11 @@ return {
     custom = {
       csl = "custom",
       source = "csl",
+    },
+    d = {
+      csl = nil,
+      source = "hibl.dbx",
+      type = "literal",
     },
     dataset = {
       csl = nil,
@@ -1491,6 +1596,16 @@ return {
     dateb = {
       csl = nil,
       source = "mla.dbx",
+      type = "literal",
+    },
+    datemodifier = {
+      csl = nil,
+      source = "sbl.dbx",
+      type = "literal",
+    },
+    datetext = {
+      csl = nil,
+      source = "hibl.dbx",
       type = "literal",
     },
     datetype = {
@@ -1523,9 +1638,15 @@ return {
       source = "biblatex-juradiss.dbx",
       type = "literal",
     },
+    defaultopt = {
+      csl = nil,
+      source = "hibl.dbx",
+      type = "literal",
+    },
     definition = {
       csl = nil,
       source = "glsplain.bst",
+      type = "literal",
     },
     degree = {
       csl = nil,
@@ -1554,6 +1675,11 @@ return {
       csl = "dimensions",
       source = "abntex2-alf.bst",
     },
+    din = {
+      csl = nil,
+      source = "iso-alphabetic.dbx",
+      type = "literal",
+    },
     director = {
       csl = "director",
       source = "apa6.dbx",
@@ -1571,6 +1697,11 @@ return {
     division = {
       csl = "division",
       source = "csl",
+    },
+    docket = {
+      csl = nil,
+      source = "hibl.dbx",
+      type = "literal",
     },
     doi = {
       csl = "DOI",
@@ -1659,14 +1790,34 @@ return {
       source = "biblatex",
       type = "key",
     },
+    edn = {
+      csl = nil,
+      source = "biblatex-gost.dbx",
+      type = "verbatim",
+    },
     eid = {
       csl = "number",
       source = "biblatex",
       type = "literal",
     },
+    eisbn = {
+      csl = nil,
+      source = "iso-alphabetic.dbx",
+      type = "literal",
+    },
+    eissn = {
+      csl = nil,
+      source = "iso-alphabetic.dbx",
+      type = "literal",
+    },
     email = {
       csl = nil,
       source = "adrbirthday.bst",
+    },
+    enbanc = {
+      csl = nil,
+      source = "hibl.dbx",
+      type = "literal",
     },
     endbookyear = {
       csl = nil,
@@ -1694,6 +1845,10 @@ return {
       csl = nil,
       source = "apacite.bst",
     },
+    entrymediumid = {
+      csl = nil,
+      source = "gbt7714-numeric.bst",
+    },
     entryset = {
       csl = nil,
       notes = "Not supported.",
@@ -1705,6 +1860,10 @@ return {
       notes = "May be used to determine the entry type (article-magazine).",
       source = "biblatex",
       type = "literal",
+    },
+    entrytypeid = {
+      csl = nil,
+      source = "gbt7714-numeric.bst",
     },
     epilog = {
       csl = nil,
@@ -2029,6 +2188,11 @@ return {
       csl = nil,
       source = "opcit.bst",
     },
+    hereinafter = {
+      csl = nil,
+      source = "hibl.dbx",
+      type = "literal",
+    },
     holder = {
       csl = nil,
       source = "biblatex",
@@ -2051,6 +2215,11 @@ return {
       csl = nil,
       notes = "Check if a URL is contained.",
       source = "bibtex",
+      type = "literal",
+    },
+    hyphenate = {
+      csl = nil,
+      source = "hibl.dbx",
       type = "literal",
     },
     hyphenation = {
@@ -2084,6 +2253,11 @@ return {
     impression = {
       csl = nil,
       source = "iran-unsrt.bst",
+    },
+    ["in"] = {
+      csl = nil,
+      source = "hibl.dbx",
+      type = "literal",
     },
     inafterword = {
       csl = nil,
@@ -2126,9 +2300,24 @@ return {
       source = "archaeologie.dbx",
       type = "name",
     },
+    inlinedefendant = {
+      csl = nil,
+      source = "hibl.dbx",
+      type = "literal",
+    },
     institution = {
       csl = "publisher",
       source = "bibtex",
+      type = "literal",
+    },
+    interest = {
+      csl = nil,
+      source = "enslyonreview.dbx",
+      type = "literal",
+    },
+    interestnote = {
+      csl = nil,
+      source = "enslyonreview.dbx",
       type = "literal",
     },
     internalsortbook = {
@@ -2198,6 +2387,14 @@ return {
       source = "biblatex",
       type = "literal",
     },
+    isbnoutput = {
+      csl = nil,
+      source = "tugboat.bst",
+    },
+    isbnspace = {
+      csl = nil,
+      source = "tugboat.bst",
+    },
     ismn = {
       csl = nil,
       source = "biblatex",
@@ -2233,6 +2430,16 @@ return {
     issued = {
       csl = "issued",
       source = "csl",
+    },
+    issuedate = {
+      csl = nil,
+      source = "hibl.dbx",
+      type = "date",
+    },
+    issuedatetext = {
+      csl = nil,
+      source = "hibl.dbx",
+      type = "literal",
     },
     issues = {
       csl = nil,
@@ -2385,6 +2592,7 @@ return {
     lccn = {
       csl = nil,
       source = "is-abbrv.bst",
+      type = "literal",
     },
     library = {
       csl = nil,
@@ -2517,7 +2725,7 @@ return {
     },
     mark = {
       csl = nil,
-      source = "gbt7714-numerical.bst",
+      source = "gbt7714-numeric.bst",
     },
     ["max.best.papers"] = {
       csl = nil,
@@ -2534,7 +2742,7 @@ return {
     },
     medium = {
       csl = "medium",
-      source = "gbt7714-numerical.bst",
+      source = "gbt7714-numeric.bst",
     },
     meeting = {
       csl = nil,
@@ -2673,6 +2881,11 @@ return {
       csl = nil,
       source = "jox.bst",
     },
+    noetal = {
+      csl = nil,
+      source = "hibl.dbx",
+      type = "literal",
+    },
     nojournalcomma = {
       csl = nil,
       source = "tugboat.bst",
@@ -2773,6 +2986,11 @@ return {
       source = "biblatex",
       type = "option",
     },
+    opturl = {
+      csl = nil,
+      source = "hibl.dbx",
+      type = "literal",
+    },
     opublisher = {
       csl = "original-publisher",
       source = "achicago.bst",
@@ -2799,6 +3017,11 @@ return {
     ["origdate+an"] = {
       csl = nil,
       source = "aefkw.dbx",
+      type = "literal",
+    },
+    origdatetext = {
+      csl = nil,
+      source = "hibl.dbx",
       type = "literal",
     },
     origdatetype = {
@@ -2891,6 +3114,11 @@ return {
       source = "aefkw.dbx",
       type = "date",
     },
+    origsect = {
+      csl = nil,
+      source = "hibl.dbx",
+      type = "literal",
+    },
     origtitle = {
       csl = "original-title",
       source = "biblatex",
@@ -2904,6 +3132,11 @@ return {
     oyear = {
       csl = nil,
       source = "achicago.bst",
+    },
+    p = {
+      csl = nil,
+      source = "hibl.dbx",
+      type = "literal",
     },
     page = {
       csl = "page",
@@ -2936,10 +3169,20 @@ return {
       csl = nil,
       source = "IEEEtran.bst",
     },
+    parallel = {
+      csl = nil,
+      source = "hibl.dbx",
+      type = "literal",
+    },
     pardate = {
       csl = nil,
       source = "oxalph.dbx",
       type = "date",
+    },
+    paren = {
+      csl = nil,
+      source = "hibl.dbx",
+      type = "literal",
     },
     parpages = {
       csl = nil,
@@ -2993,6 +3236,11 @@ return {
     peerreview = {
       csl = nil,
       source = "publist.dbx",
+      type = "literal",
+    },
+    percuriam = {
+      csl = nil,
+      source = "hibl.dbx",
       type = "literal",
     },
     performer = {
@@ -3068,6 +3316,7 @@ return {
     printing = {
       csl = nil,
       source = "dk-abbrv.bst",
+      type = "literal",
     },
     ["printing-number"] = {
       csl = "printing-number",
@@ -3216,6 +3465,11 @@ return {
       csl = nil,
       source = "software.dbx",
       type = "uri",
+    },
+    reprinted = {
+      csl = nil,
+      source = "hibl.dbx",
+      type = "literal",
     },
     ["reprinted-from"] = {
       csl = nil,
@@ -3547,6 +3801,11 @@ return {
       csl = nil,
       source = "apsrev4-2.bst",
     },
+    slip = {
+      csl = nil,
+      source = "hibl.dbx",
+      type = "literal",
+    },
     smfprice = {
       csl = nil,
       source = "gzt.dbx",
@@ -3668,6 +3927,11 @@ return {
       csl = nil,
       source = "adrbirthday.bst",
     },
+    struct = {
+      csl = nil,
+      source = "hibl.dbx",
+      type = "literal",
+    },
     subarchive = {
       csl = nil,
       source = "jurabib.bst",
@@ -3680,6 +3944,11 @@ return {
       csl = nil,
       source = "aefkw.dbx",
       type = "integer",
+    },
+    subsequent = {
+      csl = nil,
+      source = "hibl.dbx",
+      type = "literal",
     },
     subseries = {
       csl = nil,
@@ -3762,6 +4031,7 @@ return {
     text = {
       csl = nil,
       source = "apacite.bst",
+      type = "literal",
     },
     thesisdate = {
       csl = nil,
@@ -3826,6 +4096,11 @@ return {
       source = "mla.dbx",
       type = "literal",
     },
+    to = {
+      csl = nil,
+      source = "hibl.dbx",
+      type = "name",
+    },
     totalpages = {
       csl = nil,
       source = "aomalpha.bst",
@@ -3837,6 +4112,41 @@ return {
     transjournal = {
       csl = nil,
       source = "iopart-num.bst",
+    },
+    translatedbooksubtitle = {
+      csl = nil,
+      source = "sbl.dbx",
+      type = "literal",
+    },
+    translatedbooktitle = {
+      csl = nil,
+      source = "sbl.dbx",
+      type = "literal",
+    },
+    translatedmainsubtitle = {
+      csl = nil,
+      source = "sbl.dbx",
+      type = "literal",
+    },
+    translatedmaintitle = {
+      csl = nil,
+      source = "sbl.dbx",
+      type = "literal",
+    },
+    translatedshorttitle = {
+      csl = nil,
+      source = "sbl.dbx",
+      type = "literal",
+    },
+    translatedsubtitle = {
+      csl = nil,
+      source = "sbl.dbx",
+      type = "literal",
+    },
+    translatedtitle = {
+      csl = nil,
+      source = "sbl.dbx",
+      type = "literal",
     },
     translateyear = {
       csl = nil,
@@ -4038,6 +4348,10 @@ return {
       source = "mla.dbx",
       type = "literal",
     },
+    versiontie = {
+      csl = nil,
+      source = "tugboat.bst",
+    },
     versiontype = {
       csl = nil,
       source = "asmeconf.bst",
@@ -4072,6 +4386,15 @@ return {
     volumetitle = {
       csl = "volume-title",
       source = "iopart-num.bst",
+    },
+    volumetotal = {
+      csl = nil,
+      source = "gbt7714-numeric.bst",
+    },
+    website = {
+      csl = nil,
+      source = "sbl.dbx",
+      type = "literal",
     },
     with = {
       csl = nil,
@@ -4193,6 +4516,11 @@ return {
       source = "biblatex",
       type = "entrykey",
     },
+    xrefstring = {
+      csl = nil,
+      source = "sbl.dbx",
+      type = "literal",
+    },
     year = {
       csl = "issued",
       notes = "Used only when `date` is empty.",
@@ -4223,14 +4551,6 @@ return {
     zip = {
       csl = nil,
       source = "adrbirthday.bst",
-    },
-    isbnoutput = {
-      csl = nil,
-      source = "tugboat.bst",
-    },
-    isbnspace = {
-      csl = nil,
-      source = "tugboat.bst",
     },
   },
   macros = {
