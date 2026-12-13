@@ -153,6 +153,53 @@ The general procedure is similar to the traditional BibTeX workflow.
 
 
 
+\section{Command-line interface}
+
+The \pkg{citeproc-lua} executable can also be used as a standalone
+command-line tool.
+
+\begin{bash}
+  citeproc-lua [options] auxname[.aux]
+  citeproc-lua [options] bibname.bib
+\end{bash}
+
+If the input file is an auxiliary file \meta{auxname}\file{.aux}, the engine
+processes it and writes the citations and bibliography to a
+\file{.bbl} file, as described in the previous section.
+If the input file is a Bib(La)TeX database \meta{bibname}\file{.bib}, the
+database is converted to CSL-JSON and written to a \file{.json} file instead.
+The latter is useful for inspecting how the fields of a Bib(La)TeX entry are
+interpreted by the processor.
+
+The following options are available.
+
+\begin{description}
+  \item[\opt{-h}, \opt{--help}] Prints the usage and exits.
+  \item[\opt{-o}~\meta{file}, \opt{--output=}\meta{file}]
+    Writes the output to \meta{file}.
+    This option only applies when a \file{.bib} database is converted to
+    CSL-JSON.
+    The default output file is the input file name with the extension
+    \file{.bib} replaced by \file{.json}.
+  \item[\opt{-q}, \opt{--quiet}] Suppresses the banner and progress reports.
+  \item[\opt{-V}, \opt{--version}] Prints the version number and exits.
+\end{description}
+
+For example:
+
+\begin{bash}
+  citeproc-lua example.aux                # writes example.bbl
+  citeproc-lua example.bib                # writes example.json
+  citeproc-lua -o out.json example.bib    # writes out.json
+\end{bash}
+
+The mapping between the Bib(La)TeX fields and the CSL-JSON data model is
+documented in the file \file{docs/bib-csl-mapping.md} in the
+\href{https://github.com/zepinglee/citeproc-lua}{source repository}.
+It is too long to be reproduced here.
+
+
+
 \section{Package setup}
 
 \begin{function}{\cslsetup}

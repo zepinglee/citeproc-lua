@@ -17,7 +17,10 @@ local util = require("citeproc-util")
 -- http://lua-users.org/wiki/AlternativeGetOpt
 local function getopt(arg, options)
   local tab = {}
-  for k, v in ipairs(arg) do
+  local k = 1
+  local n = #arg
+  while k <= n do
+    local v = arg[k]
     if string.sub(v, 1, 2) == "--" then
       local x = string.find(v, "=", 1, true)
       if x then
@@ -34,10 +37,14 @@ local function getopt(arg, options)
         if string.find(options, jopt, 1, true) then
           if y < l then
             tab[jopt] = string.sub(v, y + 1)
-            y = l
           else
-            tab[jopt] = arg[k + 1]
+            k = k + 1
+            if arg[k] == nil then
+              error(string.format('Option "-%s" requires an argument', jopt))
+            end
+            tab[jopt] = arg[k]
           end
+          y = l
         else
           tab[jopt] = true
         end
@@ -49,7 +56,7 @@ local function getopt(arg, options)
       end
       tab.file = v
     end
-
+    k = k + 1
   end
   return tab
 end
@@ -62,8 +69,10 @@ end
 
 local function print_help()
   io.write("Usage: citeproc-lua [options] auxname[.aux]\n")
+  io.write("       citeproc-lua [options] bibname.bib\n")
   io.write("Options:\n")
   io.write("  -h, --help          Print this message and exit.\n")
+  io.write("  -o, --output=FILE   Write the output to FILE (only for a .bib input).\n")
   io.write("  -q, --quiet         Quiet mode: suppress the banner and progress reports.\n")
   io.write("  -V, --version       Print the version number and exit.\n")
 end
@@ -122,7 +131,7 @@ end
 
 
 function cli.main()
-  local args = getopt(arg, "")
+  local args = getopt(arg, "o")
 
   -- for k, v in pairs(args) do
   --   print( k, v )

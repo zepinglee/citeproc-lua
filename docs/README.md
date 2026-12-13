@@ -58,6 +58,22 @@ pdflatex example.tex
 ```
 
 
+## Converting BibTeX to CSL-JSON
+
+The `citeproc-lua` executable can also convert a Bib(La)TeX database to
+CSL-JSON, which is useful for inspecting how the BibTeX fields are interpreted
+by the processor:
+
+```bash
+citeproc-lua example.bib              # writes example.json
+citeproc-lua -o out.json example.bib  # writes out.json
+```
+
+Run `citeproc-lua --help` for the complete list of options.
+The mapping between BibTeX and CSL is documented in
+[`bib-csl-mapping.md`](https://github.com/zepinglee/citeproc-lua/blob/main/docs/bib-csl-mapping.md).
+
+
 ## License
 
 The LaTeX package and Lua library are released under MIT license.

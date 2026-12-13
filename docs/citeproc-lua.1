@@ -5,19 +5,43 @@ citeproc-lua \- make CSL citations and bibliography for LaTeX
 .B citeproc-lua
 .RB [<options>]
 .IR auxname [ \fB.aux\fP ]
+.br
+.B citeproc-lua
+.RB [<options>]
+.I bibname\fB.bib\fP
 .SH DESCRIPTION
-The citeproc engine is a Citation Style Lanugage processor for LaTeX.
-It reads the auxiliary
+The citeproc engine is a Citation Style Language processor for LaTeX.
+If the input is an auxiliary
 .RB ( .aux )
 file
-.I auxname
-and creates a bibliography
+.IR auxname ,
+it reads the bibliographic data and creates a bibliography
 .RB ( .bbl )
-file
+file.
+If the input is a Bib(La)TeX
+.RB ( .bib )
+database, it is converted to CSL-JSON
+.RB ( .json )
+instead.
 .SH OPTIONS
-.IP \-h ", " \-\-help
+.TP
+.B \-h, \-\-help
 Prints the usage and exits.
-.IP \-V ", " \-\-version
+.TP
+.B \-o \fIFILE\fP, \-\-output=\fIFILE\fP
+Writes the output to \fIFILE\fP.
+This option only applies when a
+.B .bib
+file is converted to CSL-JSON;
+the default output file is the input file name with the extension
+.B .bib
+replaced by
+.BR .json .
+.TP
+.B \-q, \-\-quiet
+Suppresses the banner and progress reports.
+.TP
+.B \-V, \-\-version
 Prints the version number and exits.
 .SH AUTHOR
 Zeping Lee <zepinglee@gmail.com>

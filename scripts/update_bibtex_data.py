@@ -514,7 +514,7 @@ class BibData(OrderedDict):
                 line = f'{field} | {target} | {notes}'.strip() + '\n'
                 res += line
 
-        with open('scripts/bib-csl-mapping.md', 'w') as f:
+        with open('docs/bib-csl-mapping.md', 'w') as f:
             f.write(res)
 
 

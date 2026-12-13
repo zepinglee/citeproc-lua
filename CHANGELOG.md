@@ -7,10 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Document the BibTeX to CSL-JSON conversion of `citeproc-lua` in the help message, man page, README, and manual ([#117](https://github.com/zepinglee/citeproc-lua/issues/117)).
+
 ### Fixed
 
 - Fix spurious year suffixes in the bibliography caused by `ibid` citations being treated as ambiguous ([#99](https://github.com/zepinglee/citeproc-lua/issues/99)).
 - Fix missing year suffixes in in-text citations when citations are reconstructed after position changes ([#104](https://github.com/zepinglee/citeproc-lua/issues/104)).
+- Fix the `-o`/`--output` option of `citeproc-lua` not consuming its file argument.
 
 ## [0.9.2] - 2026-03-24
 
