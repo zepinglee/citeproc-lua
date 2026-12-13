@@ -203,7 +203,7 @@ function Date:build_single_date(date_parts, single_date, delimiter, engine, stat
   end
 
   local ir = SeqIr:new(irs, self)
-  ir.delimiter = self.delimiter
+  ir.delimiter = delimiter
 
   -- return Rendered:new(inlines, self)
   return ir
