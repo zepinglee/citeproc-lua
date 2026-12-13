@@ -14,10 +14,14 @@
 \NewDocumentCommand\field{m}{\texttt{#1}}
 \NewDocumentCommand\entrytype{m}{\texttt{#1}}
 
+\lstdefinestyle{plain}{
+  basicstyle = \ttfamily\small,
+  basewidth  = 0.51em,
+}
+
 \lstnewenvironment{LaTeXdemo}{
   \lstset{
-    basicstyle = \ttfamily\small,
-    basewidth  = 0.51em,
+    style      = plain,
     frame      = single,
     gobble     = 2,
     language   = [LaTeX]TeX,
@@ -26,15 +30,11 @@
 
 \lstnewenvironment{bash}{
   \lstset{
-    basicstyle = \ttfamily\small,
-    basewidth  = 0.51em,
+    style      = plain,
     % gobble     = 2,
     language   = bash,
   }
 }{}
-
-% \hypersetup{hidelinks}
-% \urlstyle{same}
 
 \begin{document}
 
@@ -55,9 +55,24 @@
 
 \maketitle
 
-% \begin{abstract}
-%   Foo
-% \end{abstract}
+\begin{abstract}
+  The \pkg{citation-style-language} package formats citations and
+  bibliographies in \LaTeX{} documents with Citation Style Language (CSL)
+  styles, the style format that is used by reference managers such as Zotero
+  and Mendeley and by thousands of published styles.
+  The package communicates with \pkg{citeproc-lua}, a citation processor
+  implemented in pure Lua that reads bibliographic data in CSL-JSON,
+  CSL-YAML, or Bib(La)TeX format and performs sorting and formatting
+  according to the selected style.
+  With Lua\TeX{} the processor runs inside the engine, so that the usual
+  \file{lualatex} compilation is sufficient; with other engines the
+  \file{citeproc-lua} executable is run on the \file{.aux} file, in a way
+  similar to the traditional BibTeX workflow.
+  The package provides the citation commands of \pkg{biblatex} and
+  \pkg{natbib}, supports reference sections and bibliography filters, and
+  allows the style, locale, data files, and bibliography formatting to be
+  configured.
+\end{abstract}
 
 \begin{documentation}
 
@@ -74,57 +89,39 @@ which reads bibliographic metadata and performs sorting and formatting on both
 citations and bibliography according to the selected CSL style.
 A LaTeX package (\file{citation-style-language.sty}) is provided to communicate with the processor.
 
-Note that this project is in an early stage of development and some features of CSL
-are not implemented yet.
-Comments, suggestions, and bug reports are welcome.
-
-
 \section{Installation}
 
-This package is available in TeX Live 2022 and later.
-For most users, the easiest way is to install it via |tlmgr|.
-If you want to install the GitHub development version of this package,
-you may follow the steps below.
-
-The \pkg{citation-style-language} requires the following packages:
-\pkg{filehook}, \pkg{l3kernel}, \pkg{l3packages}, \pkg{lua-uca}, \pkg{lualibs},
-\pkg{luatex}, \pkg{luaxml}, and \pkg{url}.
-\pkg{l3build} is also required for actually performing the installation.
-Make sure they are already installed in the TeX distribution.
-
+The package is included in TeX Live 2022 and later.
+For most users, the easiest way is to install it with |tlmgr|:
 \begin{bash}
-  git clone https://github.com/zepinglee/citeproc-lua  # Clone the repository
-  cd citeproc-lua
-  git submodule update --init --remote                 # Fetch submodules
-  l3build install
+  tlmgr install citation-style-language
 \end{bash}
 
-These commands install the package files to |TEXMFHOME|, which is usually
-|~/texmf| on Linux or |~/Library/texmf| on macOS.
-In addition, the |citeproc-lua| executable needs to be copied to a directory in
-the |PATH| environment variable so that it can be called directly in the shell.
-For example, provided that |~/bin| is in |PATH|:
+For other TeX distributions, use the package manager of the distribution, or
+install the package manually from CTAN.
+The GitHub development version can be installed from the repository; the
+instructions are given in the \file{README.md} of the project.
 
-\begin{bash}
-  cp citeproc/citeproc-lua.lua "~/bin/citeproc-lua"
-\end{bash}
-
-To uninstall the package from |TEXMFHOME|, just run |l3build uninstall|.
+With engines other than Lua\TeX{}, the \file{citeproc-lua} executable is also
+needed. It is installed together with the package in TeX Live, so that it is
+available in the |PATH| environment variable.
 
 \section{Getting started}
 
 An example of using the \pkg{citation-style-language} package is as follows.
 
 \begin{LaTeXdemo}
-  \documentclass{...}
+  \documentclass{article}
   \usepackage[style=apa]{citation-style-language}
   \addbibresource{bibfile.json}
   \begin{document}
-  \cite{...}
-  ...
+  See \cite{ITEM-1}.
   \printbibliography
   \end{document}
 \end{LaTeXdemo}
+
+A complete example is available in the \file{examples} directory of the
+repository.
 
 The compilation procedure differs across engines.
 
@@ -132,7 +129,7 @@ The compilation procedure differs across engines.
 
 The CSL processor is written in Lua and can be run directly in LuaTeX
 without the need of running external programs.
-For LuaTeX, the compilation procedure is simply running \file{latex} twice,
+For LuaTeX, the compilation procedure is simply running \file{lualatex} twice,
 which is the same as for documents with cross-references.
 
 \paragraph{Other engines}
@@ -141,12 +138,12 @@ For engines other than LuaTeX, the \file{citeproc-lua} executable must be run
 on the \file{.aux} file to generate the citations and bibliography.
 The general procedure is similar to the traditional BibTeX workflow.
 \begin{enumerate}
-  \item Run \file{latex} on \file{example.tex}.
+  \item Run your \LaTeX{} engine (e.g., \file{pdflatex} or \file{xelatex}) on \file{example.tex}.
   \item Run \file{citeproc-lua} on \file{example.aux}.
     The engine reads the \file{.csl} style, CSL locale files, and
     \file{.bib} database and then writes the processed citations and
       bibliography to \file{example.bbl}.
-  \item Run \file{latex} on \file{example.tex}.
+  \item Run your \LaTeX{} engine on \file{example.tex}.
     The \file{.bbl} file is loaded and all the citations and bibliography
     are printed.
 \end{enumerate}
@@ -199,8 +196,8 @@ documented in the file \file{docs/bib-csl-mapping.md} in the
 It is too long to be reproduced here.
 
 
-
 \section{Package setup}
+\label{sec:package-setup}
 
 \begin{function}{\cslsetup}
   \begin{syntax}
@@ -219,8 +216,8 @@ These two methods are equivalent.
 \end{LaTeXdemo}
 
 \DescribeOption{style}
-The \opt{style=}\meta{style-id} option selects the style file
-\meta{style-id}\file{.csl} for both citations and bibliography.
+The \opt{style} option selects the CSL style file \meta{style-id}\file{.csl}
+for both citations and bibliography.
 The implemented CSL style files are available in the official GitHub
 repository\footnote{\url{https://github.com/citation-style-language/styles}}
 as well as the Zotero style
@@ -230,41 +227,60 @@ The following styles are distributed within the package and
 each of them can be directly loaded without downloading.
 
 \begin{description}
-  \item[\opt{american-chemical-society}] American Chemical Society
-  \item[\opt{american-medical-association}] American Medical Association 11th edition
-  \item[\opt{american-political-science-association}] American Political Science Association
-  \item[\opt{american-sociological-association}] American Sociological Association 6th edition
-  \item[\opt{apa}] American Psychological Association 7th edition
-  \item[\opt{chicago-author-date}] Chicago Manual of Style 17th edition (author-date)
-  \item[\opt{chicago-fullnote-bibliography}] Chicago Manual of Style 17th edition (full note)
-  \item[\opt{chicago-note-bibliography}] Chicago Manual of Style 17th edition (note)
-  \item[\opt{elsevier-harvard}] Elsevier - Harvard (with titles)
-  \item[\opt{harvard-cite-them-right}] Cite Them Right 11th edition - Harvard
-  \item[\opt{ieee}] IEEE
-  \item[\opt{modern-humanities-research-association}] Modern Humanities Research Association 3rd edition (note with bibliography)
-  \item[\opt{modern-language-association}] Modern Language Association 9th edition
+  \item[\opt{american-chemical-society}] ACS Guide 2022 revision
+  \item[\opt{american-medical-association}] AMA Manual of Style 11th edition
+  \item[\opt{american-political-science-association}] APSA Style Manual revised 2018 edition
+  \item[\opt{american-sociological-association}] ASA Style Guide 6th/7th edition
+  \item[\opt{apa}] APA Style 7th edition
+  \item[\opt{chicago-author-date}] Chicago Manual of Style 18th edition (author-date)
+  \item[\opt{chicago-notes-bibliography}] Chicago Manual of Style 18th edition (notes and bibliography)
+  \item[\opt{chicago-shortened-notes-bibliography}] Chicago Manual of Style 18th edition (shortened notes and bibliography)
+  \item[\opt{elsevier-harvard}] Elsevier (author-date/Harvard, with titles)
+  \item[\opt{harvard-cite-them-right}] Cite Them Right 12th edition (author-date/Harvard)
+  \item[\opt{ieee}] IEEE Reference Guide version 11.29.2023
+  \item[\opt{modern-humanities-research-association-notes}] Modern Humanities Research Association 4th edition (notes)
+  \item[\opt{modern-language-association}] MLA Handbook 9th edition (in-text citations)
   \item[\opt{nature}] Nature
   \item[\opt{vancouver}] Vancouver
 \end{description}
 
+Style IDs that were used before they were renamed, such as
+\opt{chicago-fullnote-bibliography} and
+\opt{modern-humanities-research-association}, are still accepted but produce a
+warning.
+
 \DescribeOption{locale}
 The \opt{locale} option receives an ISO 639-1 two-letter language code
-(e.g.,  ``\opt{en}'', ``\opt{zh}''), optionally with a two-letter locale code
+(e.g.,  ``\opt{en}'', ``\opt{zh}''), optionally with a two-letter region code
 (e.g., ``\opt{de-DE}'', ``\opt{de-AT}'').
 This option affects sorting of the entries and the output of dates, numbers,
 and terms (e.g., ``et al.'').
-It may also be set \opt{auto} (default) and the \opt{default-locale} attribute in
-the CSL style file will be used.
-The locale falls back to ``\opt{en}'' (English) if the attribute is not set.
-When \pkg{babel} package is loaded, the selected main language is implicitly set
-as the \opt{locale} for \pkg{citation-style-language}.
+If it is not given, the main language of the \pkg{babel} package is used when
+\pkg{babel} is loaded; otherwise the \opt{default-locale} attribute of the CSL
+style is used.
+The locale falls back to ``\opt{en}'' (English) as a last resort.
 
 \DescribeOption{use-bbl}
 The \opt{use-bbl} option controls whether to load the manually edited contents
 in a \file{.bbl} file when used with LuaTeX.
-If the option is set to |true| and a \file{.bbl} file is not present, the
-latter will be generated.
+If the option is set to |true| and no \file{.bbl} file is present, one will be
+generated.
 This option does not affect engines other than LuaTeX.
+
+\DescribeOption{backref}
+The \opt{backref} option adds back references from the bibliography entries to
+the places where they are cited, similar to the \pkg{backref} package.
+The value can be \opt{true} (equivalent to \opt{page}), \opt{page},
+\opt{section}, or \opt{false} (the default).
+The values \opt{true} and \opt{page} print the page numbers of the citations,
+and \opt{section} prints the labels of the sections in which the entries are
+cited.
+
+\DescribeOption{prefix-separator}
+\DescribeOption{suffix-separator}
+The \opt{prefix-separator} and \opt{suffix-separator} options set the
+separators inserted between the \opt{prefix} or \opt{suffix} text and the
+citation. The defaults are |~| and |,~|, respectively.
 
 \DescribeOption{ref-section}
 This option automatically starts a new reference section at the given document
@@ -333,6 +349,14 @@ The paragraph indentation of references if they are in normal paragraph style
 rather than labelled or hanging indented.
 By default, it is the \cs{parindent} when printed out.
 
+\DescribeOption{bib-entry-page-break}
+The \opt{bib-entry-page-break} option controls whether a bibliography entry may
+be split across pages.
+The default is |true|, which allows long entries with URLs or DOIs to break;
+with |false| page breaks inside an entry are discouraged.
+
+
+\section{Bibliographic resources}
 
 \begin{function}{\addbibresource}
   \begin{syntax}
@@ -340,15 +364,23 @@ By default, it is the \cs{parindent} when printed out.
   \end{syntax}
 \end{function}
 
-The \cs{addbibresource} command loads bibliographic data from \meta{resource}
-file. CSL-JSON is the preferred format especially when the data are exported
-from a reference manager like Zotero.  Other formats like CSL-YAML and
-Bib(La)TeX (for compatibility) are also supported but they need to be converted
-to CSL-JSON for internal processing. Note that the files must be specified with
-their extension names and the content should be encoded in UTF-8.
+The \cs{addbibresource} command loads bibliographic data from the
+\meta{resource} file. CSL-JSON is the preferred format especially when the data
+are exported from a reference manager like Zotero.  Other formats like CSL-YAML
+and Bib(La)TeX (for compatibility) are also supported but they need to be
+converted to CSL-JSON for internal processing. Note that the files must be
+specified with their extension names and the content should be encoded in
+UTF-8.
 \begin{LaTeXdemo}
   \addbibresource{file1.json}
   \addbibresource[journal-abbreviation = false]{file2.bib}
+\end{LaTeXdemo}
+
+\DescribeOption{bib-resource}
+The bibliographic data files can also be given as a package option, with the
+same effect as calling \cs{addbibresource} for the global reference section.
+\begin{LaTeXdemo}
+  \usepackage[bib-resource = {file1.json, file2.bib}]{citation-style-language}
 \end{LaTeXdemo}
 
 \DescribeOption{journal-abbreviation}
@@ -359,6 +391,46 @@ For example, \texttt{journal = ''Aquacult. Eng.''} is an abbreviation, but a CSL
 With \opt{journal-abbreviation} enabled (the default), the CSL engine tries to find the full title ``Aquacultural Engineering'' from the data at \url{https://github.com/JabRef/abbrv.jabref.org}.
 This can be disabled by setting it to \opt{false}.
 Note that this option is only valid for \file{.bib} files.
+
+Below is an example of a CSL-JSON entry. Each entry must have these two
+fields: \texttt{id} and \texttt{type}, and the former is the entry key that
+appears in the \cs{cite} command. The accepted entry types and fields are
+defined in the CSL
+specification\footnote{\url{https://docs.citationstyles.org/en/stable/specification.html}}.
+In most cases, one does not manually write CSL-JSON but exports it from a
+reference manager like Zotero or Mendeley.
+
+\begin{lstlisting}[style=plain,gobble=2,frame=single]
+  {
+    "id": "ITEM-1",
+    "type": "book",
+    "author": [
+      {
+        "family": "D'Arcus",
+        "given": "Bruce"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [ 2005, 11, 22 ]
+      ]
+    },
+    "publisher": "Routledge",
+    "title": "Boundaries of dissent: Protest and state power in the media age"
+  }
+\end{lstlisting}
+
+The conversion from Bib(La)TeX to CSL-JSON has some peculiarities.
+In a Bib(La)TeX database, the titles (including \texttt{booktitle}s) should
+be written in title case with proper words enclosed with braces (e.g.,
+“\texttt{The \{Feynman\} Lectures on Physics}”). However CSL requires the
+titles stored in sentence case (“\texttt{The Feynman lectures on physics}”).
+By default the BibTeX-to-CSL translation does this case conversion.
+It checks the original case and skips the titles that are already in sentence
+case. For example, the lowercase word “lectures” in “The Feynman lectures on
+physics” indicates the whole title is in sentence case and citeproc-lua does
+not convert it. This conversion is always applied.
+
 
 \section{Citation commands}
 
@@ -377,10 +449,19 @@ The citation command is similar to the one in standard LaTeX except that the
 The \meta{options} can be \opt{prefix}, \opt{suffix}, or one of the locators like
 \opt{page} or \opt{figure}.
 The full list of supported locators is detailed in Table~\ref{tab:locators}.
+\DescribeOption{locator}
+\DescribeOption{label}
+A locator can also be given with the generic \opt{locator} option together
+with the \opt{label} option, e.g.,
+|\cite[label = section, locator = 3]{ITEM-1}|.
 An example is as follows.
 \begin{LaTeXdemo}
   \cite[prefix = {See }, page = 42]{ITEM-1}
 \end{LaTeXdemo}
+
+The starred form \cs{cite}* suppresses the author name in author-date styles;
+in note styles it produces an in-text citation instead of a note.
+The \cs{autocite} command is an alias of \cs{cite}.
 
 \DescribeOption{unsorted}
 Some styles specify the order of items in the citations (e.g., alphabetical
@@ -412,20 +493,21 @@ example produces “(Rabitt, 1982, as cited in Lyon 2014)”.
   \end{tabular}
 \end{table}
 
-The traditional form \cs{cite}\oarg{prenote}\oarg{postnote}\marg{keys}
-introduced in \pkg{natbib} and \pkg{biblatex} is also supported but not
-recommended.
+The traditional form \cs{cite}\oarg{prenote}\oarg{postnote}\marg{keys} of
+\pkg{biblatex} and \pkg{natbib} is also supported but not recommended.
 If only one optional argument is provided, it is treated as \meta{postnote}.
 The \meta{postnote} is used as a page locator if it consists of only digits.
 
 \begin{function}{\parencite,\citep}
   \begin{syntax}
     \cs{parencite}\oarg{options}\marg{keys}
+    \cs{citep}\oarg{options}\marg{keys}
   \end{syntax}
 \end{function}
 
-The \cs{parencite} and \cs{citep} command are aliases of \cs{cite}.
-They are added for compatibility with \pkg{biblatex} and \pkg{natbib} packages.
+The \cs{parencite} and \cs{citep} commands are aliases of \cs{cite}.
+They are provided for compatibility with the \pkg{biblatex} and \pkg{natbib}
+packages.
 If the citation format defined in the CSL style does not have affixes,
 these commands in \pkg{citation-style-language} do not enclose the output with
 brackets, which is different from other packages.
@@ -436,9 +518,10 @@ brackets, which is different from other packages.
   \end{syntax}
 \end{function}
 
-These commands produce narrative in-text citations where the author name is
-part of the running text followed by the year in parentheses.
-These commands only work with author-date styles.
+These commands produce narrative citations in which the author name is part of
+the running text. In author-date styles the year follows the author name in
+parentheses; in note styles the author name is printed in the text and the full
+citation is placed in a footnote.
 
 \DescribeOption{infix}
 An extra option \opt{infix} can be given to specify the text inserted between
@@ -461,8 +544,8 @@ This command is similar to \cs{cite}. It is for compatibility with
   \end{syntax}
 \end{function}
 
-The \cs{cites} accepts multiple cite items in a single citation.
-This command scans greedily for arguments and a following bracket may be
+The \cs{cites} command accepts multiple citation items in a single citation.
+It scans greedily for arguments and a following bracket may be
 mistakenly recognized as a delimiter.
 To prevent this, an explicit \cs{relax} command is required to terminate the
 scanning process. The following example illustrates its usage.
@@ -471,6 +554,8 @@ scanning process. The following example illustrates its usage.
   \cites[prefix = {See }, page = 6]{key1}[section = 2.3]{key2}\relax [Text]
 \end{LaTeXdemo}
 
+The \cs{parencites} command is an alias of \cs{cites}.
+
 \begin{function}{\citeauthor}
   \begin{syntax}
     \cs{citeauthor}\marg{key}
@@ -478,10 +563,11 @@ scanning process. The following example illustrates its usage.
 \end{function}
 
 This command prints the author name.
-If the original citation does not contain the author name (e.g., a numeric
-style), an optional |<intext>| element can be supplied as a sibling to the
-|<citation>| and |<bibliography>| elements in the CSL style (see
-\href{https://citeproc-js.readthedocs.io/en/latest/running.html#citation-flags-with-processcitationcluster}{citeproc-js's documentation} for details).
+If the citation style does not provide the author separately (e.g., numeric
+styles), an author name can only be printed when the style defines an
+\texttt{intext} element; see the CSL
+specification\footnote{\url{https://docs.citationstyles.org/en/stable/specification.html}}
+for details.
 
 \begin{function}{\citeyear}
   \begin{syntax}
@@ -497,8 +583,8 @@ This command prints the publication year of the citation.
   \end{syntax}
 \end{function}
 
-This command suppresses the author names in the citation.
-It is equivalent to \cs{cite} with \opt{suppress-author} option enabled.
+This command prints the year of the citation without the author name, in the
+same way as \cs{citeyearpar} of the \pkg{natbib} package.
 
 \begin{function}{\fullcite}
   \begin{syntax}
@@ -507,8 +593,8 @@ It is equivalent to \cs{cite} with \opt{suppress-author} option enabled.
 \end{function}
 
 This command prints a full citation similar to the bibliographic entry.
-The contents are generated from the |<bibliography>| element in the CSL style
-rather than the |<citation>| element.
+The contents are generated from the bibliography format of the CSL style
+rather than from its citation format.
 
 \begin{function}{\nocite}
   \begin{syntax}
@@ -517,9 +603,8 @@ rather than the |<citation>| element.
 \end{function}
 
 This command produces no output but makes the entries included in the
-bibliography, which is the same in standard \LaTeX.
-If the special key |*| is given (\cs{nocite\{*\}}), all the entries in the
-database are included.
+bibliography, which is the same as in standard \LaTeX.
+If the special key |*| is given, all the entries in the database are included.
 
 
 \section{Bibliography commands}
@@ -567,6 +652,19 @@ it can be \cs{ref}ed from other parts in the document.
     postnote = \meta{name}
   \end{syntax}
 \end{variable}
+
+The \opt{prenote} and \opt{postnote} options take the \meta{name} of a note
+defined with \cs{defbibnote} and print it before and after the bibliography,
+respectively.
+
+\begin{function}{\defbibnote}
+  \begin{syntax}
+    \cs{defbibnote}\marg{name}\marg{text}
+  \end{syntax}
+\end{function}
+
+This command defines a bibliography note with the given \meta{name} and
+\meta{text} for use with the \opt{prenote} and \opt{postnote} options.
 
 \begin{variable}{type}
   \begin{syntax}
@@ -621,11 +719,19 @@ This option may be used multiple times.
   \end{syntax}
 \end{variable}
 
-Print only the entries assigned to the given category.
+Print only the entries that are not assigned to the given category.
 This option may be used multiple times.
 
 
-\subsection{Bibliography Sections}
+The commands of the traditional \LaTeX{} interface are also supported:
+\cs{bibliography}\marg{files} records the data files for the citation
+processor and prints the bibliography, and
+\cs{bibliographystyle}\marg{style-id} selects the CSL style in the same way as
+the \opt{style} option.
+
+
+\subsection{Bibliography sections}
+\label{sec:bib-sections}
 
 The \env{refsection} environment is used in the document body to mark a
 reference section.
@@ -636,8 +742,9 @@ Within a reference section, all cited works are assigned labels which are local
 to the environment. Technically, reference sections are completely independent
 from document divisions such as \cs{chapter} and \cs{section} even though they
 will most likely be used per chapter or section.
-See the refsection package option in § 3.1.2.1 for a way to automate this.
-Also see § 3.14.3 for usage examples.
+See the \opt{ref-section} package option in Section~\ref{sec:package-setup} for
+a way to automate this.
+See the \pkg{biblatex} manual for further usage examples.
 
 \begin{function}{\begin{refsection}, \end{refsection}}
   \begin{syntax}
@@ -651,7 +758,7 @@ the global section.
 If \cs{printbibliography} is used within a refsection, it will automatically
 select the current section.
 Note that \env{refsection} environments may not be nested.
-Beginning a new reference section automatically ends the active reference context (see § 3.8.10).
+Beginning a new reference section automatically ends the previous one.
 The optional argument is a list of key-value configurations. The following options are available.
 
 
@@ -687,7 +794,16 @@ The \cs{endrefsection} command terminates the current reference section and rest
 the global section.
 
 
-\subsection{Bibliography Headings}
+\subsection{Bibliography headings}
+
+\begin{function}{\printbibheading}
+  \begin{syntax}
+    \cs{printbibheading}\oarg{options}
+  \end{syntax}
+\end{function}
+
+This command prints only the heading of the bibliography without the entries.
+It accepts the \opt{heading} and \opt{title} options described below.
 
 \begin{function}{\defbibheading}
   \begin{syntax}
@@ -696,10 +812,10 @@ the global section.
 \end{function}
 
 This command defines a bibliographic heading which can be used with the
-\opt{bibheading} option of \cs{printbibliography}. The \meta{name} is an
+\opt{heading} option of \cs{printbibliography}. The \meta{name} is an
 identifier assigned to the defined style.
 If a \opt{title} option is given in the \cs{printbibliography}, it is passed
-to the \opt{code} as |#1|. Otherwise the value \meta{title} in the optional
+to the \meta{code} as |#1|. Otherwise the value \meta{title} in the optional
 argument is used by default. The following is the definition of the default
 heading when used in a \cls{book} class.
 
@@ -709,7 +825,6 @@ heading when used in a \cls{book} class.
     \markboth{\MakeUppercase{#1}}{\MakeUppercase{#1}}%
   }
 \end{LaTeXdemo}
-
 
 The following are predefined headings which can be used directly.
 
@@ -723,14 +838,35 @@ The following are predefined headings which can be used directly.
   \item[\opt{subbibnumbered}] Similar to \opt{subbibliography} but uses \cs{chapter}
     or \cs{section} to create a numbered heading which is also added to the table of contents.
   \item[\opt{none}] An empty heading.
-  % \item[\opt{biblist}]
-  % \item[\opt{biblistintoc}]
-  % \item[\opt{biblistnumbered}]
 \end{description}
 
+\DescribeOption{bib-section}
+The \opt{bib-section} option replaces the heading chosen by the \opt{heading}
+option with the given code, which should typeset the complete heading. For
+example:
+\begin{LaTeXdemo}
+  \cslsetup{bib-section = \section*{References}}
+\end{LaTeXdemo}
 
 
-% \markdownInput{bib-csl-mapping.md}
+\subsection{Bibliography categories}
+
+\begin{function}{\DeclareBibliographyCategory}
+  \begin{syntax}
+    \cs{DeclareBibliographyCategory}\marg{category}
+  \end{syntax}
+\end{function}
+
+This command declares a new \meta{category} for use with the \opt{category} and
+\opt{notcategory} options in \cs{printbibliography}.
+
+\begin{function}{\addtocategory}
+  \begin{syntax}
+    \cs{addtocategory}\marg{category}\marg{entrykey, \dots}
+  \end{syntax}
+\end{function}
+
+This command assigns the \meta{entrykey}s to \meta{category}.
 
 
 \section{Compatibility with other packages}
@@ -742,9 +878,9 @@ In general, \pkg{babel} is supposed to be loaded before \pkg{citation-style-lang
 
 \paragraph{\pkg{beamer}}
 
-Most of this package's features work fine with \pkg{beamer} except the
-\opt{backref} option. At the moment this can be addressed with \pkg{hyperref}'s
-\opt{backref} option.
+Most of this package's features work fine with \pkg{beamer}, but the
+\opt{backref} option does not. Back references can be obtained with
+\pkg{hyperref}'s \opt{backref} option instead.
 
 
 \paragraph{\pkg{hyperref}}
@@ -781,10 +917,6 @@ An error will be triggered if any of them is loaded together with \pkg{citation-
   \item The LaTeX package and Lua library are released under MIT license.
   \item The CSL styles and locale files are redistributed under the
     \href{https://creativecommons.org/licenses/by-sa/3.0/}{Creative Commons Attribution-ShareAlike 3.0 Unported} license.
-  \item The journal abbreviation data are generated from
-    \url{https://github.com/JabRef/abbrv.jabref.org} and are redistributed under
-    the \href{https://github.com/JabRef/abbrv.jabref.org/blob/main/LICENSE.md}{CC0 1.0}
-    license.
 \end{itemize}
 
 \end{documentation}
